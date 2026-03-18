@@ -1,8 +1,10 @@
+import { Outlet } from "react-router-dom";
+
 export const AppLayout = () => {
   return (
     <>
       <header></header>
-      <Oulet />
+      <Outlet />
       <div>
         <p>BillScan - Barcode Billing System</p>
       </div>
