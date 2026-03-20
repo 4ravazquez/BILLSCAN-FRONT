@@ -7,6 +7,7 @@ export class Product {
     for (let i = 0; i < 100; i++) {
       const product = {
         id: faker.string.uuid(),
+        image: faker.image.url(),
         name: faker.commerce.productName(),
         barcode: faker.commerce.upc(),
         description: faker.commerce.productDescription(),
