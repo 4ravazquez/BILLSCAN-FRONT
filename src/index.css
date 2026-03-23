@@ -1,0 +1,29 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f1eee8;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Back Link */
+.back-link {
+  font-size: 0.9rem;
+  color: #666;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Headers */
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Fonts */
