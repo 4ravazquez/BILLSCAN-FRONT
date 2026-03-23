@@ -17,9 +17,7 @@ export const NavbarMobile = () => {
             <span className="material-symbols-outlined">barcode_scanner</span>
           </Nav.Link>
           <Nav.Link href="./logout">
-            <span className="material-symbols-outlined">
-              <span className="material-symbols-outlined">logout</span>
-            </span>
+            <span className="material-symbols-outlined">logout</span>
           </Nav.Link>
         </Nav>
       </Container>
