@@ -1,6 +1,7 @@
 import type { ProductType } from "../../types/productApiTypes";
 import { DeleteButton } from "./DeleteButton";
 import Table from "react-bootstrap/Table";
+import { ReadButton } from "./ReadButton";
 
 type Props = {
   products: ProductType[];
@@ -35,6 +36,7 @@ export const ProductTable = ({ products }: Props) => {
             <td>{product.description}</td>
             <td>{product.price} €</td>
             <td>
+              <ReadButton />
               <DeleteButton />
             </td>
           </tr>

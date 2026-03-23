@@ -17,4 +17,15 @@ export class Product {
     }
     return products;
   }
+  async getProduct() {
+    const product: ProductType = {
+      id: faker.string.uuid(),
+      image: faker.image.url(),
+      name: faker.commerce.productName(),
+      barcode: faker.commerce.upc(),
+      description: faker.commerce.productDescription(),
+      price: parseFloat(faker.commerce.price()),
+    };
+    return product;
+  }
 }

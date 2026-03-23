@@ -1,25 +1,31 @@
+import { Link } from "react-router";
+
 export const NavBar = () => {
   return (
     // Navbar Privado
     <>
       <div>
-        <a /*href="./albaranes"*/>
+        <Link to="/albaranes">
           <img
             src="../../assets/images/codigo-de-barras.png"
             alt="Logo de BillScan, codigo de barras"
           />
-          <p>BillScan</p>
-        </a>
+          BillScan
+        </Link>
       </div>
       <div>
         <ul>
           <li>
-            <a>Albaranes</a>
+            <Link to="/albaranes">Albaranes</Link>
           </li>
           <li>
-            <a>Productos</a>
+            <Link to="/products">Productos</Link>
           </li>
-          <li></li>
+          <li>
+            <Link to="/">
+              <span className="material-symbols-outlined">logout</span>
+            </Link>
+          </li>
         </ul>
       </div>
     </>

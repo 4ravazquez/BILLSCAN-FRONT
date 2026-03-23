@@ -1,11 +1,7 @@
 import Button from "react-bootstrap/Button";
 import { useNavigate } from "react-router-dom";
 
-type Props = {
-  id: string;
-};
-
-export const ReadButton = ({ id }: Props) => {
+export const ReadButton = ({ id }: { id: string }) => {
   const navigate = useNavigate();
 
   const handleClick = () => {
