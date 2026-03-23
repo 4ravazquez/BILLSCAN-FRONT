@@ -7,7 +7,9 @@ export const DeleteButton = () => {
         variant="outline-dark"
         style={{ border: "none", boxShadow: "none" }}
       >
-        <span className="material-symbols-outlined">Delete</span>
+        <span className="material-symbols-outlined" style={{ color: "red" }}>
+          Delete
+        </span>
       </Button>
     </>
   );

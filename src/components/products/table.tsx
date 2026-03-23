@@ -2,6 +2,7 @@ import type { ProductType } from "../../types/productApiTypes";
 import { DeleteButton } from "./DeleteButton";
 import Table from "react-bootstrap/Table";
 import { ReadButton } from "./ReadButton";
+import { Container } from "react-bootstrap";
 
 type Props = {
   products: ProductType[];
@@ -9,8 +10,8 @@ type Props = {
 
 export const ProductTable = ({ products }: Props) => {
   return (
-    <Table responsive striped bordered hover>
-      <thead>
+    <Table responsive table-borderless hover className="my-3">
+      <thead className="table-light">
         <tr>
           <th></th>
           <th>Nombre</th>
@@ -35,8 +36,8 @@ export const ProductTable = ({ products }: Props) => {
             <td>{product.barcode}</td>
             <td>{product.description}</td>
             <td>{product.price} €</td>
-            <td>
-              <ReadButton />
+            <td className="d-flex">
+              <ReadButton id={"product.id"} />
               <DeleteButton />
             </td>
           </tr>
