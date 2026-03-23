@@ -51,7 +51,6 @@ const ProductDetail: React.FC = () => {
       {/* Title + Actions */}
       <Row className="mb-3">
         <Col xs={12} className="d-flex justify-content-between flex-wrap gap-2">
-          {/* TITLE */}
           {isEditing ? (
             <Form.Control type="text" value={product.name} />
           ) : (
@@ -97,7 +96,7 @@ const ProductDetail: React.FC = () => {
       </Row>
 
       <Row>
-        {/* IMAGE */}
+        {/* Img */}
         <Col xs={12} md={7} className="mb-3">
           <Card className="image-card">
             {isEditing ? (
@@ -120,7 +119,7 @@ const ProductDetail: React.FC = () => {
           </Card>
         </Col>
 
-        {/* DETAILS */}
+        {/* Details*/}
         <Col xs={12} md={5} className="mb-5">
           <Card className="details-card mb-4 p-2">
             <Card.Body>
@@ -144,6 +143,7 @@ const ProductDetail: React.FC = () => {
               </div>
             </Card.Body>
           </Card>
+          {/* Description*/}
           <Card className="description-card p-2">
             <Card.Body>
               <h5>Description</h5>
