@@ -1,33 +1,41 @@
-import { Outlet } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { NavbarDesktop } from "./navbarDesktop";
 import { NavbarMobile } from "./navbarMobile";
-
-{
-  /*Crear Hook para identificar mobil u ordenador
-  
-  Ordenador:
-
-  return (
-    <>
-      <header>
-        <Navbar />
-      </header>
-      <main>
-        <Outlet />
-      </main>
-    </>
-  );
-  */
-}
+import { Outlet } from "react-router-dom";
 
 export const AppLayout = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkSize = () => setIsMobile(window.innerWidth < 768);
+    checkSize();
+
+    window.addEventListener("resize", checkSize);
+
+    return () => window.removeEventListener("resize", checkSize);
+  }, []);
+
   return (
     <>
-      <main>
-        <Outlet />
-      </main>
-      <header>
-        <NavbarMobile />
-      </header>
+      {isMobile ? (
+        <>
+          <main>
+            <Outlet />
+          </main>
+          <header>
+            <NavbarMobile />
+          </header>
+        </>
+      ) : (
+        <>
+          <header>
+            <NavbarDesktop />
+          </header>
+          <main>
+            <Outlet />
+          </main>
+        </>
+      )}
     </>
   );
 };

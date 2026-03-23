@@ -38,9 +38,9 @@ const ProductDetail: React.FC = () => {
   }
 
   return (
-    <Container className="py-5">
+    <Container className="py-5 mb-5">
       {/* Back link */}
-      <Row className="mb-5">
+      <Row className="mb-4">
         <Col xs={12}>
           <Link to="/products" className="back-link">
             ← Volver a Productos
@@ -49,11 +49,8 @@ const ProductDetail: React.FC = () => {
       </Row>
 
       {/* Title + Actions */}
-      <Row className="mb-3 align-items-center">
-        <Col
-          xs={12}
-          className="d-flex justify-content-between align-items-center flex-wrap gap-2"
-        >
+      <Row className="mb-3">
+        <Col xs={12} className="d-flex justify-content-between flex-wrap gap-2">
           {/* TITLE */}
           {isEditing ? (
             <Form.Control type="text" value={product.name} />
@@ -99,7 +96,6 @@ const ProductDetail: React.FC = () => {
         </Col>
       </Row>
 
-      {/* Main Content */}
       <Row>
         {/* IMAGE */}
         <Col xs={12} md={7} className="mb-3">
@@ -126,7 +122,7 @@ const ProductDetail: React.FC = () => {
 
         {/* DETAILS */}
         <Col xs={12} md={5} className="mb-5">
-          <Card className="details-card mb-4">
+          <Card className="details-card mb-4 p-2">
             <Card.Body>
               <h5 className="card-title">Product Details</h5>
 
@@ -148,7 +144,7 @@ const ProductDetail: React.FC = () => {
               </div>
             </Card.Body>
           </Card>
-          <Card className="description-card">
+          <Card className="description-card p-2">
             <Card.Body>
               <h5>Description</h5>
 
