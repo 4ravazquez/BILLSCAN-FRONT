@@ -2,7 +2,6 @@ import type { ProductType } from "../../types/productApiTypes";
 import { DeleteButton } from "./DeleteButton";
 import Table from "react-bootstrap/Table";
 import { ReadButton } from "./ReadButton";
-import { Container } from "react-bootstrap";
 
 type Props = {
   products: ProductType[];

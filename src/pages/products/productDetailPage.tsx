@@ -43,7 +43,7 @@ const ProductDetail: React.FC = () => {
       <Row className="mb-4">
         <Col xs={12}>
           <Link to="/products" className="back-link">
-            ← Volver a Productos
+            Volver a Productos
           </Link>
         </Col>
       </Row>

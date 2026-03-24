@@ -17,10 +17,7 @@ export const NavbarDesktop = () => {
           <Nav.Link href="../pages/albaranes/X">Albaranes</Nav.Link>
           <Nav.Link href="../pages/products/productsPage">Productos</Nav.Link>
           <Nav.Link href="./logout">
-            <span className="material-symbols-outlined">
-              <span>|</span>logout
-            </span>
-            Logout
+            <span className="material-symbols-outlined">Logout</span>
           </Nav.Link>
         </Nav>
       </Container>
