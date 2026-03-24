@@ -1,4 +1,5 @@
 import { Col, Container, Row } from "react-bootstrap";
+import { AlbaranesTable } from "../components/Albaranes/AlbaranesTable";
 
 export const Albaranes = () => {
   return (
@@ -14,11 +15,7 @@ export const Albaranes = () => {
       </Row>
       <Row>
         <Col xs={12}>
-          {isMobile ? (
-            <AlbaranesTable albaranes={albaranes} />
-          ) : (
-            <AlbaranesTableMobile albaranes={albaranes} />
-          )}
+          <AlbaranesTable albaranes={[]} />
         </Col>
       </Row>
     </Container>
