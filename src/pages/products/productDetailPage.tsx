@@ -12,6 +12,7 @@ import { useParams, Link } from "react-router";
 import { useEffect, useState } from "react";
 import type { ProductType } from "../../types/productApiTypes";
 import { Product } from "../../api/apiProductos";
+import { IoChevronBack } from "react-icons/io5";
 
 const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -43,7 +44,7 @@ const ProductDetail: React.FC = () => {
       <Row className="mb-4">
         <Col xs={12}>
           <Link to="/products" className="back-link">
-            Volver a Productos
+            <IoChevronBack /> Volver a Productos
           </Link>
         </Col>
       </Row>

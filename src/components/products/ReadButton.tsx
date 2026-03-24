@@ -14,6 +14,7 @@ export const ReadButton = ({ id }: { id: string }) => {
         style={{ border: "none", boxShadow: "none" }}
         onClick={handleClick}
         title="ver detalle"
+        className="d-inline-block"
       >
         <span className="material-symbols-outlined">visibility</span>
       </Button>

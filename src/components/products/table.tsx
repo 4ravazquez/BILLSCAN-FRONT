@@ -3,25 +3,37 @@ import { DeleteButton } from "./DeleteButton";
 import Table from "react-bootstrap/Table";
 import { ReadButton } from "./ReadButton";
 
-type Props = {
-  products: ProductType[];
-};
-
-export const ProductTable = ({ products }: Props) => {
+export const ProductTable = ({ products }: { products: ProductType[] }) => {
   return (
     <Table responsive table-borderless hover className="my-3">
-      <thead className="table-light">
+      <thead className="table-dark">
         <tr>
-          <th></th>
+          <th
+            style={{
+              borderTopLeftRadius: "0.625rem",
+            }}
+          ></th>
           <th>Nombre</th>
           <th>Barcode</th>
           <th>Descripción</th>
-          <th>Precio</th>
-          <th>Actions</th>
+          <th
+            style={{
+              width: "6rem",
+            }}
+          >
+            Precio
+          </th>
+          <th
+            style={{
+              borderTopRightRadius: "0.625rem",
+            }}
+          >
+            Actions
+          </th>
         </tr>
       </thead>
 
-      <tbody>
+      <tbody className="align-middle">
         {products.map((product) => (
           <tr key={product.id}>
             <td>
@@ -35,9 +47,13 @@ export const ProductTable = ({ products }: Props) => {
             <td>{product.barcode}</td>
             <td>{product.description}</td>
             <td>{product.price} €</td>
-            <td className="d-flex">
-              <ReadButton id={"product.id"} />
-              <DeleteButton />
+            <td>
+              <td>
+                <ReadButton id={"product.id"} />
+              </td>
+              <td>
+                <DeleteButton />
+              </td>
             </td>
           </tr>
         ))}

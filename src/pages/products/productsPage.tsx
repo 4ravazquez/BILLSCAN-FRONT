@@ -3,10 +3,22 @@ import { ProductTable } from "../../components/products/table";
 import { Product } from "../../api/apiProductos";
 import type { ProductType } from "../../types/productApiTypes";
 import { Col, Container, Row } from "react-bootstrap";
+import { ProductTableMobile } from "../../components/products/tableMobile";
 
 export const ProductsPage = () => {
   const [products, setProducts] = useState<ProductType[]>([]);
   const productService = new Product();
+
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkSize = () => setIsMobile(window.innerWidth < 768);
+    checkSize();
+
+    window.addEventListener("resize", checkSize);
+
+    return () => window.removeEventListener("resize", checkSize);
+  }, []);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -30,7 +42,11 @@ export const ProductsPage = () => {
       </Row>
       <Row>
         <Col xs={12}>
-          <ProductTable products={products} />
+          {isMobile ? (
+            <ProductTableMobile products={products} />
+          ) : (
+            <ProductTable products={products} />
+          )}
         </Col>
       </Row>
     </Container>
