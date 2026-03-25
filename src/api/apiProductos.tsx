@@ -17,7 +17,7 @@ export class Product {
     }
     return products;
   }
-  async getProduct() {
+  async getProduct(): Promise<ProductType | null> {
     const product: ProductType = {
       id: faker.string.uuid(),
       image: faker.image.url(),
