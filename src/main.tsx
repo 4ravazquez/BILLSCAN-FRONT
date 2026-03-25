@@ -7,6 +7,9 @@ import { ProductDetail } from "./pages/products/productDetailPage";
 import ProductNew from "./pages/products/productNew";
 import "./index.css";
 import { AppLayout } from "./components/Layout/appLayout";
+import { Albaranes } from "./pages/albaranes";
+import "bootstrap/dist/css/bootstrap.min.css";
+import { AlbaranDetail } from "./pages/albaranDetail";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -17,6 +20,8 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/products/create" element={<ProductNew />} />
         </Route>
+        <Route path="/albaranes" element={<Albaranes />} />
+        <Route path="/albaranes/:id" element={<AlbaranDetail />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
