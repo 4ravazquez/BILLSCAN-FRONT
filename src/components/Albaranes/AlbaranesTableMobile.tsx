@@ -35,7 +35,7 @@ export const AlbaranesTableMobile = ({
         {albaranes.map((albaran) => (
           <tr
             key={albaran.id}
-            onClick={() => navigate(`/products/${albaran.id}`)}
+            onClick={() => navigate(`/albaranes/${albaran.id}`)}
             style={{ cursor: "pointer" }}
           >
             <td>{albaran.billNumber}</td>
