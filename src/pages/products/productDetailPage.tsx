@@ -154,9 +154,12 @@ export const ProductDetail: React.FC = () => {
                       <Form.Control
                         type="number"
                         value={product.price}
-                        /*onChange={(e) =>
-                          setProduct({ ...product, price: e.target.value })
-                        }*/
+                        onChange={(e) =>
+                          setProduct({
+                            ...product,
+                            price: Number(e.target.value),
+                          })
+                        }
                       />
                     ) : (
                       <span className="value">{product.price} €</span>
