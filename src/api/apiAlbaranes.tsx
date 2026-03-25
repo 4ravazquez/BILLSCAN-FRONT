@@ -8,7 +8,7 @@ export class Albaran {
       const albaran = {
         id: faker.string.uuid(),
         billNumber: faker.finance.accountNumber(5),
-        date: faker.date.past().toISOString(),
+        date: faker.date.past().getDate(),
         enterprise: faker.company.name(),
         total: parseFloat(faker.commerce.price()),
       };
@@ -20,7 +20,7 @@ export class Albaran {
     const albaran: AlbaranesType = {
       id: faker.string.uuid(),
       billNumber: faker.finance.accountNumber(5),
-      date: faker.date.past().toISOString(),
+      date: faker.date.past().getDate(),
       enterprise: faker.company.name(),
       total: parseFloat(faker.commerce.price()),
     };
