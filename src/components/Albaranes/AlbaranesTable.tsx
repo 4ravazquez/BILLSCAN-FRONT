@@ -1,5 +1,6 @@
 import type { AlbaranesType } from "../../types/albaranesApiTypes";
 import Table from "react-bootstrap/Table";
+import { ReadButtonAlbaranes } from "./readButtonAlbaranes";
 
 export const AlbaranesTable = ({
   albaranes,
@@ -38,7 +39,9 @@ export const AlbaranesTable = ({
             <td>{albaran.enterprise}</td>
             <td>{albaran.total} €</td>
             <td>
-              <td></td>
+              <td>
+                <ReadButtonAlbaranes id={"albaran.id"} />
+              </td>
               <td></td>
             </td>
           </tr>
