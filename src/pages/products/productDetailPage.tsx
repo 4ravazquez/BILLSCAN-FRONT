@@ -1,13 +1,5 @@
 import "./productDetailPage.css";
-import {
-  Container,
-  Row,
-  Col,
-  Button,
-  Card,
-  Form,
-  Image,
-} from "react-bootstrap";
+import { Container, Row, Col, Card, Form, Image } from "react-bootstrap";
 import { useParams, Link, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import type { ProductType } from "../../types/productApiTypes";
