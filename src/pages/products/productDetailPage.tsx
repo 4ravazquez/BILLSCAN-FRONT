@@ -14,6 +14,7 @@ import type { ProductType } from "../../types/productApiTypes";
 import { Product } from "../../api/apiProductos";
 import { IoChevronBack } from "react-icons/io5";
 import { DeleteButton } from "../../components/products/DeleteButton";
+import { CancelButton } from "../../components/productDetail/CancelButton";
 
 export const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -93,13 +94,7 @@ export const ProductDetail: React.FC = () => {
                     >
                       Save
                     </Button>
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => setIsEditing(false)}
-                    >
-                      Cancel
-                    </Button>
+                    <CancelButton onClick={() => setIsEditing(false)} />
                   </>
                 )}
               </div>
