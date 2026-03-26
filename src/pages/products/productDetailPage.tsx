@@ -16,6 +16,7 @@ import { IoChevronBack } from "react-icons/io5";
 import { DeleteButton } from "../../components/products/DeleteButton";
 import { CancelButton } from "../../components/productDetail/CancelButton";
 import { SaveButton } from "../../components/productDetail/SaveButton";
+import { EditButton } from "../../components/productDetail/EditButton";
 
 export const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -75,14 +76,7 @@ export const ProductDetail: React.FC = () => {
               <div>
                 {!isEditing ? (
                   <>
-                    <Button
-                      variant="outline-secondary"
-                      size="sm"
-                      className="me-2"
-                      onClick={() => setIsEditing(true)}
-                    >
-                      Edit
-                    </Button>
+                    <EditButton onClick={() => setIsEditing(true)} />
                     <DeleteButton />
                   </>
                 ) : (
