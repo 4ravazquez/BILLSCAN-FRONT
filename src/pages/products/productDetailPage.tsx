@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import type { ProductType } from "../../types/productApiTypes";
 import { Product } from "../../api/apiProductos";
 import { IoChevronBack } from "react-icons/io5";
+import { DeleteButton } from "../../components/products/DeleteButton";
 
 export const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -80,9 +81,7 @@ export const ProductDetail: React.FC = () => {
                     >
                       Edit
                     </Button>
-                    <Button variant="danger" size="sm">
-                      Delete
-                    </Button>
+                    <DeleteButton />
                   </>
                 ) : (
                   <>

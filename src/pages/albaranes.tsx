@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 export const Albaranes = () => {
   const [albaranes, setAlbaranes] = useState<AlbaranesType[]>([]);
-  const albaranesX = new Albaran();
+  const albaranesApi = new Albaran();
 
   const [isMobile, setIsMobile] = useState(false);
 
@@ -22,7 +22,7 @@ export const Albaranes = () => {
 
   useEffect(() => {
     const fetchAlbaranes = async () => {
-      const data = await albaranesX.getAllAlbaranes();
+      const data = await albaranesApi.getAllAlbaranes();
       setAlbaranes(data);
     };
 

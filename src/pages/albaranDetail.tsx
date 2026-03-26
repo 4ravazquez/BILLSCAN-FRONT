@@ -135,7 +135,7 @@ export const AlbaranDetail: React.FC = () => {
                 <tbody>
                   <tr>
                     <th>{albaran.billNumber}</th>
-                    <th>{albaran.date}</th>
+                    <th>{albaran.date.toISOString().split("T")[0]}</th>
                   </tr>
                 </tbody>
               </Table>

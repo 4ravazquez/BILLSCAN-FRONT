@@ -46,7 +46,7 @@
   }
 
   .image-card {
-    height: 300px;
+    max-height: 500px;
   }
 
   .description-card p {
@@ -57,6 +57,6 @@
 /* Desktop (≥992px) */
 @media (min-width: 992px) {
   .image-card {
-    height: 350px;
+    max-height: 500px;
   }
 }

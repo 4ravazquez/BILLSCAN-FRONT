@@ -36,7 +36,7 @@ export const AlbaranesTable = ({
         {albaranes.map((albaran) => (
           <tr key={albaran.id}>
             <td>{albaran.billNumber}</td>
-            <td>{String(albaran.date)}</td>
+            <td>{albaran.date.toISOString().split("T")[0]}</td>
             <td>{albaran.enterprise}</td>
             <td>{albaran.total} €</td>
             <td>
