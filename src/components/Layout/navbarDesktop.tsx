@@ -1,4 +1,5 @@
 import { Container, Nav, Navbar } from "react-bootstrap";
+import { Link } from "react-router-dom";
 
 export const NavbarDesktop = () => {
   return (
@@ -14,9 +15,13 @@ export const NavbarDesktop = () => {
           <span className="ps-2">BillScan</span>
         </Navbar.Brand>
         <Nav className="ms-auto">
-          <Nav.Link href="../pages/albaranes/X">Albaranes</Nav.Link>
-          <Nav.Link href="../pages/products/productsPage">Productos</Nav.Link>
-          <Nav.Link href="./logout">
+          <Nav.Link as={Link} to="/albaranes">
+            Albaranes
+          </Nav.Link>
+          <Nav.Link as={Link} to="/products">
+            Productos
+          </Nav.Link>
+          <Nav.Link>
             <span className="material-symbols-outlined">Logout</span>
           </Nav.Link>
         </Nav>
