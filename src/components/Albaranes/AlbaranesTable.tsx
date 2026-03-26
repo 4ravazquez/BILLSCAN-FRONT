@@ -8,6 +8,7 @@ export const AlbaranesTable = ({
 }: {
   albaranes: AlbaranesType[];
 }) => {
+  console.log(albaranes);
   return (
     <Table responsive table-borderless hover className="my-3">
       <thead className="table-dark">
