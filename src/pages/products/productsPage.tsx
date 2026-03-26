@@ -8,6 +8,7 @@ import { ProductTableMobile } from "../../components/products/tableMobile";
 export const ProductsPage = () => {
   const [products, setProducts] = useState<ProductType[]>([]);
   const productService = new Product();
+  const [loading, setLoading] = useState<boolean>(true);
 
   const [isMobile, setIsMobile] = useState(false);
 
@@ -24,31 +25,38 @@ export const ProductsPage = () => {
     const fetchProducts = async () => {
       const data = await productService.getAllProducts();
       setProducts(data);
+      setLoading(false);
     };
 
     fetchProducts();
   }, []);
 
   return (
-    <Container className="py-5">
-      <Row>
-        <Col xs={4}>
-          <h1>Productos</h1>
-          <p>{/* */} Productos</p>
-        </Col>
-        <Col xs={8}>
-          <div>{/*Botones*/}</div>
-        </Col>
-      </Row>
-      <Row>
-        <Col xs={12}>
-          {isMobile ? (
-            <ProductTableMobile products={products} />
-          ) : (
-            <ProductTable products={products} />
-          )}
-        </Col>
-      </Row>
-    </Container>
+    <>
+      {loading || products === null ? (
+        <p>Productos no encontrados</p>
+      ) : (
+        <Container className="py-5">
+          <Row>
+            <Col xs={4}>
+              <h1>Productos</h1>
+              <p>{/* */} Productos</p>
+            </Col>
+            <Col xs={8}>
+              <div>{/*Botones*/}</div>
+            </Col>
+          </Row>
+          <Row>
+            <Col xs={12}>
+              {isMobile ? (
+                <ProductTableMobile products={products} />
+              ) : (
+                <ProductTable products={products} />
+              )}
+            </Col>
+          </Row>
+        </Container>
+      )}
+    </>
   );
 };

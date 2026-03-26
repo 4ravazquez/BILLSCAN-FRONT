@@ -38,7 +38,7 @@ export const ProductDetail: React.FC = () => {
 
   return (
     <>
-      {!loading || product === null ? (
+      {loading || product === null ? (
         <p>Producto no encontrado</p>
       ) : (
         <Container className="py-5 mb-5">

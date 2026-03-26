@@ -1,11 +1,19 @@
 import Button from "react-bootstrap/Button";
 import { useNavigate } from "react-router-dom";
 
-export const ReadButton = ({ id }: { id: string }) => {
+type ResourceType = "products" | "albaranes";
+
+export const ReadButton = ({
+  id,
+  type,
+}: {
+  id: string;
+  type: ResourceType;
+}) => {
   const navigate = useNavigate();
 
   const handleClick = () => {
-    navigate(`/products/${id}`);
+    navigate(`/${type}/${id}`);
   };
   return (
     <>
