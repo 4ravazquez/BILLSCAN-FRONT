@@ -1,6 +1,7 @@
 import type { AlbaranesType } from "../../types/albaranesApiTypes";
 import Table from "react-bootstrap/Table";
 import { ReadButton } from "../products/ReadButton";
+import { DeleteButton } from "../products/DeleteButton";
 
 export const AlbaranesTable = ({
   albaranes,
@@ -35,14 +36,16 @@ export const AlbaranesTable = ({
         {albaranes.map((albaran) => (
           <tr key={albaran.id}>
             <td>{albaran.billNumber}</td>
-            <td>{albaran.date}</td>
+            <td>{String(albaran.date)}</td>
             <td>{albaran.enterprise}</td>
             <td>{albaran.total} €</td>
             <td>
               <td>
                 <ReadButton id={"albaran.id"} type={"albaranes"} />
               </td>
-              <td></td>
+              <td>
+                <DeleteButton />
+              </td>
             </td>
           </tr>
         ))}
