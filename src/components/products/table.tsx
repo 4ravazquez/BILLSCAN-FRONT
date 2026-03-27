@@ -48,12 +48,8 @@ export const ProductTable = ({ products }: { products: ProductType[] }) => {
             <td>{product.description}</td>
             <td>{product.price} €</td>
             <td>
-              <td>
-                <ReadButton id={"product.id"} type={"products"} />
-              </td>
-              <td>
-                <DeleteButton showText={false} minimalStyle={true} />
-              </td>
+              <ReadButton id={"product.id"} type={"products"} />
+              <DeleteButton showText={false} minimalStyle={true} />
             </td>
           </tr>
         ))}
