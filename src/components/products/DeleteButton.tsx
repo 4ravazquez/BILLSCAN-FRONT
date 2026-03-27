@@ -1,17 +1,15 @@
 import Button from "react-bootstrap/Button";
+import { MdDeleteOutline } from "react-icons/md";
 
-export const DeleteButton = () => {
+export const DeleteButton = ({ showText = true, minimalStyle = false }) => {
   return (
-    <>
-      <Button
-        variant="outline-dark"
-        style={{ border: "none", boxShadow: "none" }}
-        className="d-inline-block"
-      >
-        <span className="material-symbols-outlined" style={{ color: "red" }}>
-          Delete
-        </span>
-      </Button>
-    </>
+    <Button
+      variant="outline-danger"
+      style={minimalStyle ? { border: "none", boxShadow: "none" } : {}}
+      className="d-inline-block"
+    >
+      <MdDeleteOutline />
+      {showText && <span className="ms-1">Delete</span>}
+    </Button>
   );
 };

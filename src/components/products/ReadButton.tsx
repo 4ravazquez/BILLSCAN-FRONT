@@ -1,5 +1,6 @@
 import Button from "react-bootstrap/Button";
 import { useNavigate } from "react-router-dom";
+import { MdOutlineRemoveRedEye } from "react-icons/md";
 
 type ResourceType = "products" | "albaranes";
 
@@ -22,9 +23,8 @@ export const ReadButton = ({
         style={{ border: "none", boxShadow: "none" }}
         onClick={handleClick}
         title="ver detalle"
-        className="d-inline-block"
       >
-        <span className="material-symbols-outlined">visibility</span>
+        <MdOutlineRemoveRedEye />
       </Button>
     </>
   );
