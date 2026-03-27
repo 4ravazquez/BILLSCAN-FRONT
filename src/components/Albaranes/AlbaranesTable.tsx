@@ -41,12 +41,8 @@ export const AlbaranesTable = ({
             <td>{albaran.enterprise}</td>
             <td>{albaran.total} €</td>
             <td>
-              <td>
-                <ReadButton id={"albaran.id"} type={"albaranes"} />
-              </td>
-              <td>
-                <DeleteButton showText={false} minimalStyle={true} />
-              </td>
+              <ReadButton id={"albaran.id"} type={"albaranes"} />
+              <DeleteButton showText={false} minimalStyle={true} />
             </td>
           </tr>
         ))}
