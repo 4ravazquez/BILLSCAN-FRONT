@@ -4,6 +4,7 @@ import type { AlbaranesType } from "../types/albaranesApiTypes";
 import { Albaran } from "../api/apiAlbaranes";
 import { AlbaranesTableMobile } from "../components/Albaranes/AlbaranesTableMobile";
 import { useEffect, useState } from "react";
+import { NewAlbaranButton } from "../components/Albaranes/NewAlbaranButton";
 
 export const Albaranes = () => {
   const [albaranes, setAlbaranes] = useState<AlbaranesType[]>([]);
@@ -38,12 +39,12 @@ export const Albaranes = () => {
       ) : (
         <Container className="py-5">
           <Row>
-            <Col xs={4}>
+            <Col xs={4} className="d-flex flex-column justify-content-end">
               <h1>Albaranes</h1>
               <p>{/*n*/} Albaranes</p>
             </Col>
-            <Col xs={8}>
-              <div>{/*Botones*/}</div>
+            <Col xs={8} className="d-flex justify-content-end align-items-end">
+              <NewAlbaranButton />
             </Col>
           </Row>
           <Row>
