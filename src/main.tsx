@@ -9,6 +9,7 @@ import { AppLayout } from "./components/Layout/appLayout";
 import { Albaranes } from "./pages/albaranes";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { AlbaranDetail } from "./pages/albaranDetail";
+import { NewAlbaran } from "./pages/newAlbaran";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -19,6 +20,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/albaranes" element={<Albaranes />} />
           <Route path="/albaranes/:id" element={<AlbaranDetail />} />
+          <Route path="/albaranes/create" element={<NewAlbaran />} />
         </Route>
       </Routes>
     </BrowserRouter>

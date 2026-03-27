@@ -1,4 +1,3 @@
-import "./albaranDetail.css";
 import { Container, Row, Col, Table } from "react-bootstrap";
 import { useParams, Link } from "react-router";
 import { useEffect, useState } from "react";
