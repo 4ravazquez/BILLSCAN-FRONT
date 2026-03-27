@@ -1,5 +1,5 @@
 import "./albaranDetail.css";
-import { Container, Row, Col, Button, Table } from "react-bootstrap";
+import { Container, Row, Col, Table } from "react-bootstrap";
 import { useParams, Link } from "react-router";
 import { useEffect, useState } from "react";
 import type { AlbaranesType } from "../types/albaranesApiTypes";
@@ -10,6 +10,7 @@ import { DeleteButton } from "../components/products/DeleteButton";
 import { SaveButton } from "../components/productDetail/SaveButton";
 import { CancelButton } from "../components/productDetail/CancelButton";
 import { DownloadButton } from "../components/Albaranes/DownloadButton";
+// import { AlbaranDetailTable } from "../components/Albaranes/AlbaranDetailTable";
 
 export const AlbaranDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -35,11 +36,18 @@ export const AlbaranDetail: React.FC = () => {
         <p>Productos no encontrados</p>
       ) : (
         <>
-          <Container className="py-5 mb-1">
+          <Container className="py-4">
+            <Row className="mb-4">
+              <Col xs={12}>
+                <Link to="/albaranes" className="back-link">
+                  <IoChevronBack /> Volver a Albaranes
+                </Link>
+              </Col>
+            </Row>
             <Row>
               <Col
                 xs={12}
-                className="d-flex justify-content-between flex-wrap gap-2"
+                className="d-flex justify-content-between flex-wrap gap-2 flex-row-reverse"
               >
                 <div>
                   {!isEditing ? (
@@ -58,20 +66,10 @@ export const AlbaranDetail: React.FC = () => {
               </Col>
             </Row>
           </Container>
-          <Container className="mb-5">
-            {/* Back link */}
-            <Row className="mb-4">
-              <Col xs={12}>
-                <Link to="/albaranes" className="back-link">
-                  <IoChevronBack /> Volver a Albaranes
-                </Link>
-              </Col>
-            </Row>
-
-            {/* Info empresas*/}
-            <Row className="mb-4">
-              <Col xs={12} md={6}>
-                <div>
+          <Container className="bg-white rounded p-5">
+            <Container className="mb-5">
+              <Row className="mb-4">
+                <Col xs={8} md={6}>
                   <Table responsive>
                     <thead className="table-dark">
                       <tr>
@@ -98,9 +96,10 @@ export const AlbaranDetail: React.FC = () => {
                       </tr>
                     </tbody>
                   </Table>
-                </div>
-              </Col>
-            </Row>
+                  {/*<AlbaranDetailTable />*/}
+                </Col>
+              </Row>
+            </Container>
           </Container>
         </>
       )}

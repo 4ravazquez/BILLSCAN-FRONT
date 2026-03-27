@@ -12,6 +12,7 @@ export class Product {
         barcode: faker.commerce.upc(),
         description: faker.commerce.productDescription(),
         price: parseFloat(faker.commerce.price()),
+        quantity: faker.number.int(100),
       };
       products.push(product);
     }
@@ -25,6 +26,7 @@ export class Product {
       barcode: faker.commerce.upc(),
       description: faker.commerce.productDescription(),
       price: parseFloat(faker.commerce.price()),
+      quantity: faker.number.int(100),
     };
     return product;
   }

@@ -45,7 +45,7 @@ export const AlbaranesTable = ({
                 <ReadButton id={"albaran.id"} type={"albaranes"} />
               </td>
               <td>
-                <DeleteButton />
+                <DeleteButton showText={false} minimalStyle={true} />
               </td>
             </td>
           </tr>
