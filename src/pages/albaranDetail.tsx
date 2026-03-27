@@ -9,6 +9,7 @@ import { EditButton } from "../components/productDetail/EditButton";
 import { DeleteButton } from "../components/products/DeleteButton";
 import { SaveButton } from "../components/productDetail/SaveButton";
 import { CancelButton } from "../components/productDetail/CancelButton";
+import { DownloadButton } from "../components/Albaranes/DownloadButton";
 
 export const AlbaranDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -43,9 +44,7 @@ export const AlbaranDetail: React.FC = () => {
                 <div>
                   {!isEditing ? (
                     <>
-                      <Button variant="secondary" size="sm">
-                        Download
-                      </Button>
+                      <DownloadButton />
                       <EditButton onClick={() => setIsEditing(true)} />
                       <DeleteButton />
                     </>
