@@ -2,6 +2,7 @@ import { Container, Row, Col, Table } from "react-bootstrap";
 import { Link } from "react-router";
 import { IoChevronBack } from "react-icons/io5";
 import { SaveButton } from "../components/productDetail/SaveButton";
+import { StartScanningButton } from "../components/Albaranes/StartScanningButton";
 
 export const NewAlbaran: React.FC = () => {
   return (
@@ -49,11 +50,13 @@ export const NewAlbaran: React.FC = () => {
                   </tr>
                 </tbody>
               </Table>
-              {/*<AlbaranDetailTable />*/}
             </Col>
             <Col d-flex justify-content-end>
-              <SaveButton />
+              <StartScanningButton />
             </Col>
+          </Row>
+          <Row>
+            <Col xs={12}>{/*<AlbaranDetailTable />*/}</Col>
           </Row>
           <Row>
             <Col

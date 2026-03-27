@@ -51,18 +51,19 @@ export const ProductDetail: React.FC = () => {
           <Row className="mb-3">
             <Col
               xs={12}
-              className="d-flex justify-content-between flex-wrap gap-2"
+              className="d-flex  align-items-center justify-content-between gap-2"
             >
               {isEditing ? (
                 <Form.Control
                   type="text"
                   value={product.name}
+                  className="flex-grow-1"
                   onChange={(e) =>
                     setProduct({ ...product, name: e.target.value })
                   }
                 />
               ) : (
-                <h1 className="title mb-0">{product.name}</h1>
+                <h1 className="title mb-0 flex-grow-1">{product.name}</h1>
               )}
 
               <div>
@@ -72,10 +73,10 @@ export const ProductDetail: React.FC = () => {
                     <DeleteButton />
                   </>
                 ) : (
-                  <>
+                  <div className="d-flex d-inline-block">
                     <SaveButton onClick={() => setIsEditing(false)} />
                     <CancelButton onClick={() => setIsEditing(false)} />
-                  </>
+                  </div>
                 )}
               </div>
             </Col>

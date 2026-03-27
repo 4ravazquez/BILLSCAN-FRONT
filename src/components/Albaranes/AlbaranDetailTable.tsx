@@ -19,13 +19,12 @@ export const AlbaranDetailTable = ({
           </th>
           <th>Producto</th>
           <th>Ud.</th>
-          <th>Precio</th>
           <th
             style={{
               borderTopRightRadius: "0.625rem",
             }}
           >
-            Importe
+            Precio
           </th>
         </tr>
       </thead>
@@ -36,7 +35,6 @@ export const AlbaranDetailTable = ({
             <td>{product.name}</td>
             <td>{/*{{product.quantity}}*/}</td>
             <td>{product.price} €</td>
-            <td>{/*{(product.quantity) * (product.price).toFixed(2)}*/} €</td>
           </tr>
         ))}
       </tbody>
