@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 export const Albaranes = () => {
   const [albaranes, setAlbaranes] = useState<AlbaranesType[]>([]);
   const albaranesApi = new Albaran();
+  const [loading, setLoading] = useState<boolean>(true);
 
   const [isMobile, setIsMobile] = useState(false);
 
@@ -24,31 +25,38 @@ export const Albaranes = () => {
     const fetchAlbaranes = async () => {
       const data = await albaranesApi.getAllAlbaranes();
       setAlbaranes(data);
+      setLoading(false);
     };
 
     fetchAlbaranes();
   }, []);
 
   return (
-    <Container className="py-5">
-      <Row>
-        <Col xs={4}>
-          <h1>Albaranes</h1>
-          <p>{/*n*/} Albaranes</p>
-        </Col>
-        <Col xs={8}>
-          <div>{/*Botones*/}</div>
-        </Col>
-      </Row>
-      <Row>
-        <Col xs={12}>
-          {isMobile ? (
-            <AlbaranesTableMobile albaranes={albaranes} />
-          ) : (
-            <AlbaranesTable albaranes={albaranes} />
-          )}
-        </Col>
-      </Row>
-    </Container>
+    <>
+      {loading || albaranes === null ? (
+        <p>Productos no encontrados</p>
+      ) : (
+        <Container className="py-5">
+          <Row>
+            <Col xs={4}>
+              <h1>Albaranes</h1>
+              <p>{/*n*/} Albaranes</p>
+            </Col>
+            <Col xs={8}>
+              <div>{/*Botones*/}</div>
+            </Col>
+          </Row>
+          <Row>
+            <Col xs={12}>
+              {isMobile ? (
+                <AlbaranesTableMobile albaranes={albaranes} />
+              ) : (
+                <AlbaranesTable albaranes={albaranes} />
+              )}
+            </Col>
+          </Row>
+        </Container>
+      )}
+    </>
   );
 };
