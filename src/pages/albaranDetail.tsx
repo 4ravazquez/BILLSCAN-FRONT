@@ -1,5 +1,5 @@
 import "./albaranDetail.css";
-import { Container, Row, Col, Button, Form, Table } from "react-bootstrap";
+import { Container, Row, Col, Button, Table } from "react-bootstrap";
 import { useParams, Link } from "react-router";
 import { useEffect, useState } from "react";
 import type { AlbaranesType } from "../types/albaranesApiTypes";
