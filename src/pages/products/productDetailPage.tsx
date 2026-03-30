@@ -113,7 +113,7 @@ export const ProductDetail: React.FC = () => {
             <Col xs={12} md={5} className="mb-5">
               <Card className="details-card mb-4 p-2">
                 <Card.Body>
-                  <h5 className="card-title">Product Details</h5>
+                  <h2 className="card-title">Product Details</h2>
 
                   <div className="detail-item">
                     <span className="label">Barcode</span>
@@ -145,7 +145,7 @@ export const ProductDetail: React.FC = () => {
               {/* Description*/}
               <Card className="description-card p-2">
                 <Card.Body>
-                  <h5>Description</h5>
+                  <h2 className="card-title">Description</h2>
 
                   {isEditing ? (
                     <Form.Control

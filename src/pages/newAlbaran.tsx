@@ -2,9 +2,7 @@ import { Container, Row, Col, Table, Button } from "react-bootstrap";
 import { Link } from "react-router";
 import { IoChevronBack } from "react-icons/io5";
 import { SaveButton } from "../components/productDetail/SaveButton";
-import { StartScanningButton } from "../components/Albaranes/StartScanningButton";
 import { useState } from "react";
-import type { ProductType } from "../types/productApiTypes";
 import { BarScan } from "../components/BarScan";
 import { PiBarcodeBold } from "react-icons/pi";
 
