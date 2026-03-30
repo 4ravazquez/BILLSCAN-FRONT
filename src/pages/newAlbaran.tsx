@@ -1,4 +1,12 @@
-import { Container, Row, Col, Table, Button } from "react-bootstrap";
+import {
+  Container,
+  Row,
+  Col,
+  Table,
+  Button,
+  Modal,
+  Form,
+} from "react-bootstrap";
 import { Link } from "react-router";
 import { IoChevronBack } from "react-icons/io5";
 import { SaveButton } from "../components/productDetail/SaveButton";
@@ -10,8 +18,71 @@ export const NewAlbaran: React.FC = () => {
   const [productos, setProductos] = useState([]);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
 
-  const agregarProducto = (newProduct) => {
-    setProductos([...productos, newProduct]);
+  // modales
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [showError, setShowError] = useState(false);
+  const [showNoExiste, setShowNoExiste] = useState(false);
+
+  // producto temporal
+  const [barcodeActual, setBarcodeActual] = useState("");
+  const [nuevoNombre, setNuevoNombre] = useState("");
+
+  // Simulación base de datos
+  const fakeDB = [
+    { id: 1, barcode: "123", name: "Coca Cola", price: 2 },
+    { id: 2, barcode: "456", name: "Pan", price: 1 },
+  ];
+
+  // Buscar producto
+  const buscarProducto = (barcode: string) => {
+    return fakeDB.find((p) => p.barcode === barcode);
+  };
+
+  // Cuando escaneas
+  const handleScan = (barcode: string) => {
+    try {
+      const producto = buscarProducto(barcode);
+
+      if (producto) {
+        agregarProducto(producto);
+        setShowSuccess(true);
+      } else {
+        setBarcodeActual(barcode);
+        setShowNoExiste(true);
+      }
+    } catch (e) {
+      setShowError(true);
+    }
+  };
+
+  // Agregar producto
+  const agregarProducto = (newProduct: Object) => {
+    const existe = productos.find((p) => p.id === newProduct.id);
+
+    if (existe) {
+      setProductos(
+        productos.map((p) =>
+          p.id === newProduct.id ? { ...p, quantity: p.quantity + 1 } : p,
+        ),
+      );
+    } else {
+      setProductos([...productos, { ...newProduct, quantity: 1 }]);
+    }
+  };
+
+  // Crear producto si no existe
+  const crearProducto = () => {
+    const nuevo = {
+      id: Date.now(),
+      barcode: barcodeActual,
+      name: nuevoNombre,
+      price: 0,
+    };
+
+    agregarProducto(nuevo);
+    setShowNoExiste(false);
+    setNuevoNombre("");
+    setShowSuccess(true);
   };
 
   return (
@@ -27,6 +98,9 @@ export const NewAlbaran: React.FC = () => {
       </Container>
       <Container className="bg-white rounded p-5">
         <Container className="mb-5">
+          <Row>
+            <Col>{isCameraOpen && <BarScan onScan={handleScan} />}</Col>
+          </Row>
           <Row className="mb-4">
             <Col xs={8} md={6}>
               <Table responsive>
@@ -61,7 +135,6 @@ export const NewAlbaran: React.FC = () => {
               </Table>
             </Col>
           </Row>
-          <Row>{isCameraOpen ? <BarScan /> : <></>}</Row>
           <Row>
             <Col xs={12} className="d-flex flex-row-reverse">
               <Button
@@ -105,11 +178,9 @@ export const NewAlbaran: React.FC = () => {
                     <tr key={producto.id}>
                       <td>{producto.barcode}</td>
                       <td>{producto.name}</td>
-                      <td>{producto.unidad}</td>
+                      <td>{producto.quantity}</td>
                       <td>{producto.price} €</td>
-                      <td>
-                        {producto.price} * {producto.quantity}€
-                      </td>
+                      <td>{producto.price * producto.quantity} €</td>
                     </tr>
                   ))}
                 </tbody>
@@ -126,6 +197,48 @@ export const NewAlbaran: React.FC = () => {
               </div>
             </Col>
           </Row>
+          {/* ✅ MODAL SUCCESS */}
+          <Modal show={showSuccess} onHide={() => setShowSuccess(false)}>
+            <Modal.Header closeButton>
+              <Modal.Title>Producto añadido</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>El producto se ha añadido correctamente.</Modal.Body>
+          </Modal>
+
+          {/* ❌ MODAL ERROR */}
+          <Modal show={showError} onHide={() => setShowError(false)}>
+            <Modal.Header closeButton>
+              <Modal.Title>Error</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>Ha ocurrido un error al escanear.</Modal.Body>
+          </Modal>
+
+          {/* 🆕 MODAL CREAR PRODUCTO */}
+          <Modal show={showNoExiste} onHide={() => setShowNoExiste(false)}>
+            <Modal.Header closeButton>
+              <Modal.Title>Producto no existe</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+              <p>¿Deseas crear este producto?</p>
+              <Form.Control
+                type="text"
+                placeholder="Nombre del producto"
+                value={nuevoNombre}
+                onChange={(e) => setNuevoNombre(e.target.value)}
+              />
+            </Modal.Body>
+            <Modal.Footer>
+              <Button
+                variant="secondary"
+                onClick={() => setShowNoExiste(false)}
+              >
+                Cancelar
+              </Button>
+              <Button variant="primary" onClick={crearProducto}>
+                Crear y añadir
+              </Button>
+            </Modal.Footer>
+          </Modal>
         </Container>
       </Container>
     </>

@@ -1,6 +1,6 @@
 import BarcodeScanner from "react-qr-barcode-scanner";
 
-export const BarScan = (agregarProducto) => {
+export const BarScan = ({ onScan }) => {
   return (
     <>
       <BarcodeScanner
@@ -9,7 +9,7 @@ export const BarScan = (agregarProducto) => {
         onUpdate={(err, result) => {
           console.log(result);
           if (result) {
-            agregarProducto(result);
+            onScan(result.text);
           }
         }}
       />
