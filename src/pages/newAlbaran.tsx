@@ -1,10 +1,21 @@
-import { Container, Row, Col, Table } from "react-bootstrap";
+import { Container, Row, Col, Table, Button } from "react-bootstrap";
 import { Link } from "react-router";
 import { IoChevronBack } from "react-icons/io5";
 import { SaveButton } from "../components/productDetail/SaveButton";
 import { StartScanningButton } from "../components/Albaranes/StartScanningButton";
+import { useState } from "react";
+import type { ProductType } from "../types/productApiTypes";
+import { BarScan } from "../components/BarScan";
+import { PiBarcodeBold } from "react-icons/pi";
 
 export const NewAlbaran: React.FC = () => {
+  const [productos, setProductos] = useState([]);
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
+
+  const agregarProducto = (newProduct) => {
+    setProductos([...productos, newProduct]);
+  };
+
   return (
     <>
       <Container className="py-4">
@@ -51,12 +62,61 @@ export const NewAlbaran: React.FC = () => {
                 </tbody>
               </Table>
             </Col>
-            <Col d-flex justify-content-end>
-              <StartScanningButton />
+          </Row>
+          <Row>{isCameraOpen ? <BarScan /> : <></>}</Row>
+          <Row>
+            <Col xs={12} className="d-flex flex-row-reverse">
+              <Button
+                variant="dark"
+                size="sm"
+                className="me-2"
+                onClick={() => {
+                  setIsCameraOpen(true);
+                }}
+              >
+                <PiBarcodeBold /> Start Scanning
+              </Button>
             </Col>
           </Row>
           <Row>
-            <Col xs={12}>{/*<AlbaranDetailTable />*/}</Col>
+            <Col xs={12}>
+              <Table responsive table-borderless hover className="my-3">
+                <thead className="table-dark">
+                  <tr>
+                    <th
+                      style={{
+                        borderTopLeftRadius: "0.625rem",
+                      }}
+                    >
+                      Cod.
+                    </th>
+                    <th>Producto</th>
+                    <th>Ud.</th>
+                    <th>Precio</th>
+                    <th
+                      style={{
+                        borderTopRightRadius: "0.625rem",
+                      }}
+                    >
+                      Importe
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="align-middle">
+                  {productos.map((producto) => (
+                    <tr key={producto.id}>
+                      <td>{producto.barcode}</td>
+                      <td>{producto.name}</td>
+                      <td>{producto.unidad}</td>
+                      <td>{producto.price} €</td>
+                      <td>
+                        {producto.price} * {producto.quantity}€
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            </Col>
           </Row>
           <Row>
             <Col

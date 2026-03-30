@@ -33,7 +33,7 @@ export const AlbaranDetailTable = ({
           <tr key={product.id}>
             <td>{product.barcode}</td>
             <td>{product.name}</td>
-            <td>{/*{{product.quantity}}*/}</td>
+            <td>{{ ...product, quantity: 0 }.quantity}</td>
             <td>{product.price} €</td>
           </tr>
         ))}
