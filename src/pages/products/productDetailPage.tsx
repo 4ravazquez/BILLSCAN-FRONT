@@ -70,7 +70,7 @@ export const ProductDetail: React.FC = () => {
                 {!isEditing ? (
                   <>
                     <EditButton onClick={() => setIsEditing(true)} />
-                    <DeleteButton />
+                    <DeleteButton showText={true} minimalStyle={false} />
                   </>
                 ) : (
                   <div className="d-flex d-inline-block">

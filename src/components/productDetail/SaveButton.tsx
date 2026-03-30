@@ -1,10 +1,34 @@
+import Swal from "sweetalert2";
 import { Button, type ButtonProps } from "react-bootstrap";
 
-type Props = ButtonProps;
+type Props = ButtonProps & {
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+};
 
-export const SaveButton = (props: Props) => {
+export const SaveButton = ({ onClick, ...props }: Props) => {
+  const handleClick = async (e: any) => {
+    // 1. Ejecuta el onClick del padre (cambia isEditing)
+    if (onClick) {
+      await onClick(e);
+    }
+
+    // 2. Muestra la alerta
+    Swal.fire({
+      title: "Éxito!",
+      icon: "success",
+      text: "Tus cambios han sido guardados",
+      showCloseButton: true,
+    });
+  };
+
   return (
-    <Button variant="success" size="sm" className="me-2" {...props}>
+    <Button
+      variant="success"
+      size="sm"
+      className="me-2"
+      onClick={handleClick}
+      {...props}
+    >
       Save
     </Button>
   );
