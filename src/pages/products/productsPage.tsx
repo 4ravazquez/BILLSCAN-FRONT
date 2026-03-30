@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ProductTable } from "../../components/products/table";
 import { Product } from "../../api/apiProductos";
 import type { ProductType } from "../../types/productApiTypes";
-import { Col, Container, Row, Pagination } from "react-bootstrap";
+import { Col, Container, Row, Pagination, Form } from "react-bootstrap";
 import { ProductTableMobile } from "../../components/products/tableMobile";
 
 export const ProductsPage = () => {
@@ -12,10 +12,19 @@ export const ProductsPage = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
+
+  // SearchBar
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredProducts = products.filter((product) =>
+    product.name.toLowerCase().includes(searchTerm.toLowerCase()),
+  );
+
+  // Paginación
   const indexOfLast = currentPage * itemsPerPage;
   const indexOfFirst = indexOfLast - itemsPerPage;
-  const currentProducts = products.slice(indexOfFirst, indexOfLast);
-  const totalPages = Math.ceil(products.length / itemsPerPage);
+  const currentProducts = filteredProducts.slice(indexOfFirst, indexOfLast);
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
 
   const renderPaginationItems = () => {
     const items = [];
@@ -95,7 +104,7 @@ export const ProductsPage = () => {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [products]);
+  }, [searchTerm, products]);
 
   return (
     <>
@@ -107,12 +116,23 @@ export const ProductsPage = () => {
             <Col xs={4}>
               <h1>Productos</h1>
               <p>
-                Mostrando {currentProducts.length} de {products.length}{" "}
+                Mostrando {currentProducts.length} de {filteredProducts.length}{" "}
                 Productos
               </p>
             </Col>
-            <Col xs={8}>
-              <div>{/*Botones*/}</div>
+            <Col
+              xs={8}
+              md={6}
+              className="d-flex justify-content-end mt-2 mt-md-0"
+            >
+              <div>
+                <Form.Control
+                  type="text"
+                  placeholder="Buscar producto..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+              </div>
             </Col>
           </Row>
           <Row>
