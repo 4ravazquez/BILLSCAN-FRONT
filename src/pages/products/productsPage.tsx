@@ -2,15 +2,77 @@ import { useEffect, useState } from "react";
 import { ProductTable } from "../../components/products/table";
 import { Product } from "../../api/apiProductos";
 import type { ProductType } from "../../types/productApiTypes";
-import { Col, Container, Row } from "react-bootstrap";
+import { Col, Container, Row, Pagination } from "react-bootstrap";
 import { ProductTableMobile } from "../../components/products/tableMobile";
 
 export const ProductsPage = () => {
   const [products, setProducts] = useState<ProductType[]>([]);
   const productService = new Product();
   const [loading, setLoading] = useState<boolean>(true);
-
   const [isMobile, setIsMobile] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+  const indexOfLast = currentPage * itemsPerPage;
+  const indexOfFirst = indexOfLast - itemsPerPage;
+  const currentProducts = products.slice(indexOfFirst, indexOfLast);
+  const totalPages = Math.ceil(products.length / itemsPerPage);
+
+  const renderPaginationItems = () => {
+    const items = [];
+    const maxVisible = 1; // páginas alrededor de la actual
+
+    const startPage = Math.max(2, currentPage - maxVisible);
+    const endPage = Math.min(totalPages - 1, currentPage + maxVisible);
+
+    // Página 1
+    items.push(
+      <Pagination.Item
+        key={1}
+        active={currentPage === 1}
+        onClick={() => setCurrentPage(1)}
+      >
+        1
+      </Pagination.Item>,
+    );
+
+    // Ellipsis inicial
+    if (startPage > 2) {
+      items.push(<Pagination.Ellipsis key="start-ellipsis" disabled />);
+    }
+
+    // Páginas centrales
+    for (let i = startPage; i <= endPage; i++) {
+      items.push(
+        <Pagination.Item
+          key={i}
+          active={currentPage === i}
+          onClick={() => setCurrentPage(i)}
+        >
+          {i}
+        </Pagination.Item>,
+      );
+    }
+
+    // Ellipsis final
+    if (endPage < totalPages - 1) {
+      items.push(<Pagination.Ellipsis key="end-ellipsis" disabled />);
+    }
+
+    // Última página
+    if (totalPages > 1) {
+      items.push(
+        <Pagination.Item
+          key={totalPages}
+          active={currentPage === totalPages}
+          onClick={() => setCurrentPage(totalPages)}
+        >
+          {totalPages}
+        </Pagination.Item>,
+      );
+    }
+
+    return items;
+  };
 
   useEffect(() => {
     const checkSize = () => setIsMobile(window.innerWidth < 768);
@@ -31,6 +93,10 @@ export const ProductsPage = () => {
     fetchProducts();
   }, []);
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [products]);
+
   return (
     <>
       {loading || products === null ? (
@@ -40,7 +106,10 @@ export const ProductsPage = () => {
           <Row>
             <Col xs={4}>
               <h1>Productos</h1>
-              <p>{/* */} Productos</p>
+              <p>
+                Mostrando {currentProducts.length} de {products.length}{" "}
+                Productos
+              </p>
             </Col>
             <Col xs={8}>
               <div>{/*Botones*/}</div>
@@ -49,10 +118,38 @@ export const ProductsPage = () => {
           <Row>
             <Col xs={12}>
               {isMobile ? (
-                <ProductTableMobile products={products} />
+                <ProductTableMobile products={currentProducts} />
               ) : (
-                <ProductTable products={products} />
+                <ProductTable products={currentProducts} />
               )}
+            </Col>
+          </Row>
+          <Row className="mt-4">
+            <Col xs={6}>
+              <span>
+                Página {currentPage} de {totalPages}
+              </span>
+            </Col>
+            <Col xs={6} className="d-flex justify-content-center">
+              <Pagination>
+                <Pagination.First onClick={() => setCurrentPage(1)} />
+
+                <Pagination.Prev
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.max(prev - 1, 1))
+                  }
+                />
+
+                {renderPaginationItems()}
+
+                <Pagination.Next
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                  }
+                />
+
+                <Pagination.Last onClick={() => setCurrentPage(totalPages)} />
+              </Pagination>
             </Col>
           </Row>
         </Container>
