@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { ProductTable } from "../../components/products/table";
 import { Product } from "../../api/apiProductos";
 import type { ProductType } from "../../types/productApiTypes";
-import { Col, Container, Row, Pagination, Form } from "react-bootstrap";
+import { Col, Container, Row, Pagination, Form, Button } from "react-bootstrap";
 import { ProductTableMobile } from "../../components/products/tableMobile";
+import { FaPlus } from "react-icons/fa6";
 
 export const ProductsPage = () => {
   const [products, setProducts] = useState<ProductType[]>([]);
@@ -131,7 +132,15 @@ export const ProductsPage = () => {
                   placeholder="Buscar producto..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
+                  className="d-inline-block"
                 />
+                <Button
+                  variant="dark"
+                  size="sm"
+                  className="me-2 d-inline-block"
+                >
+                  <FaPlus /> Crear producto
+                </Button>
               </div>
             </Col>
           </Row>
