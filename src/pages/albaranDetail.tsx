@@ -9,7 +9,7 @@ import { DeleteButton } from "../components/products/DeleteButton";
 import { SaveButton } from "../components/productDetail/SaveButton";
 import { CancelButton } from "../components/productDetail/CancelButton";
 import { DownloadButton } from "../components/Albaranes/DownloadButton";
-// import { AlbaranDetailTable } from "../components/Albaranes/AlbaranDetailTable";
+import { AlbaranDetailTable } from "../components/Albaranes/AlbaranDetailTable";
 
 export const AlbaranDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -95,7 +95,7 @@ export const AlbaranDetail: React.FC = () => {
                       </tr>
                     </tbody>
                   </Table>
-                  {/*<AlbaranDetailTable />*/}
+                  {<AlbaranDetailTable />}
                 </Col>
               </Row>
             </Container>
