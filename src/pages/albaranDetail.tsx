@@ -10,14 +10,24 @@ import { SaveButton } from "../components/productDetail/SaveButton";
 import { CancelButton } from "../components/productDetail/CancelButton";
 import { DownloadButton } from "../components/Albaranes/DownloadButton";
 import { AlbaranDetailTable } from "../components/Albaranes/AlbaranDetailTable";
+import type { ProductType } from "../types/productApiTypes";
 
-export const AlbaranDetail: React.FC = () => {
+type ProductWithQuantity = ProductType & {
+  quantity: number;
+};
+
+export const AlbaranDetail = ({ products }: { products: ProductType[] }) => {
   const { id } = useParams<{ id: string }>();
   const [albaran, setAlbaran] = useState<AlbaranesType | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const albaranApi = new Albaran();
 
   const [isEditing, setIsEditing] = useState(false);
+
+  const productsWithQty: ProductWithQuantity[] = products.map((product) => ({
+    ...product,
+    quantity: 0,
+  }));
 
   useEffect(() => {
     const fetchAlbaran = async () => {
@@ -53,7 +63,7 @@ export const AlbaranDetail: React.FC = () => {
                     <>
                       <DownloadButton />
                       <EditButton onClick={() => setIsEditing(true)} />
-                      <DeleteButton />
+                      <DeleteButton showText={true} minimalStyle={false} />
                     </>
                   ) : (
                     <>
@@ -95,7 +105,11 @@ export const AlbaranDetail: React.FC = () => {
                       </tr>
                     </tbody>
                   </Table>
-                  {<AlbaranDetailTable />}
+                </Col>
+              </Row>
+              <Row>
+                <Col xs={12}>
+                  {<AlbaranDetailTable products={productsWithQty} />}
                 </Col>
               </Row>
             </Container>
