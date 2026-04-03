@@ -9,14 +9,25 @@ import {
 } from "react-bootstrap";
 import { Link } from "react-router";
 import { IoChevronBack } from "react-icons/io5";
-import { SaveButton } from "../components/productDetail/SaveButton";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BarScan } from "../components/BarScan";
 import { PiBarcodeBold } from "react-icons/pi";
+import type { ProductType } from "../types/productApiTypes";
+import { faker } from "@faker-js/faker";
+import { BotonGuardarAlbaran } from "../components/Albaranes/BotonGuardarAlbaran";
 
 export const NewAlbaran: React.FC = () => {
-  const [productos, setProductos] = useState([]);
+  const [productos, setProductos] = useState<ProductType[]>([]);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const checkSize = () => setIsMobile(window.innerWidth < 768);
+    checkSize();
+
+    window.addEventListener("resize", checkSize);
+
+    return () => window.removeEventListener("resize", checkSize);
+  }, []);
 
   // modales
   const [showSuccess, setShowSuccess] = useState(false);
@@ -33,15 +44,9 @@ export const NewAlbaran: React.FC = () => {
     { id: 2, barcode: "456", name: "Pan", price: 1 },
   ];
 
-  // Buscar producto
-  const buscarProducto = (barcode: string) => {
-    return fakeDB.find((p) => p.barcode === barcode);
-  };
-
-  // Cuando escaneas
   const handleScan = (barcode: string) => {
     try {
-      const producto = buscarProducto(barcode);
+      const producto = fakeDB.find((p) => p.barcode === barcode);
 
       if (producto) {
         agregarProducto(producto);
@@ -56,24 +61,29 @@ export const NewAlbaran: React.FC = () => {
   };
 
   // Agregar producto
-  const agregarProducto = (newProduct: Object) => {
+  const agregarProducto = (newProduct: Partial<ProductType>) => {
     const existe = productos.find((p) => p.id === newProduct.id);
 
     if (existe) {
       setProductos(
         productos.map((p) =>
-          p.id === newProduct.id ? { ...p, quantity: p.quantity + 1 } : p,
+          p.id === newProduct.id
+            ? { ...p, quantity: (p.quantity || 0) + 1 }
+            : p,
         ),
       );
     } else {
-      setProductos([...productos, { ...newProduct, quantity: 1 }]);
+      setProductos([
+        ...productos,
+        { ...newProduct, quantity: 1 } as ProductType,
+      ]);
     }
   };
 
   // Crear producto si no existe
   const crearProducto = () => {
-    const nuevo = {
-      id: Date.now(),
+    const nuevo: Partial<ProductType> = {
+      id: faker.string.uuid(),
       barcode: barcodeActual,
       name: nuevoNombre,
       price: 0,
@@ -87,22 +97,34 @@ export const NewAlbaran: React.FC = () => {
 
   return (
     <>
-      <Container className="py-4">
-        <Row className="mb-4">
+      <Container className="py-4 pe-0">
+        <Row className="mt-2 mb-3">
           <Col xs={12}>
             <Link to="/albaranes" className="back-link">
               <IoChevronBack /> Volver a Albaranes
             </Link>
           </Col>
         </Row>
+        <Row className="m-0">
+          <Col xs={12} className="d-flex flex-row-reverse pe-0">
+            <BotonGuardarAlbaran />
+            <Button
+              variant="dark"
+              size="sm"
+              className="me-2"
+              onClick={() => {
+                setIsCameraOpen(true);
+              }}
+            >
+              <PiBarcodeBold /> Start Scanning
+            </Button>
+          </Col>
+        </Row>
       </Container>
       <Container className="bg-white rounded p-5">
         <Container className="mb-5">
-          <Row>
-            <Col>{isCameraOpen && <BarScan onScan={handleScan} />}</Col>
-          </Row>
           <Row className="mb-4">
-            <Col xs={8} md={6}>
+            <Col xs={10} md={6}>
               <Table responsive>
                 <thead className="table-dark">
                   <tr>
@@ -136,55 +158,74 @@ export const NewAlbaran: React.FC = () => {
             </Col>
           </Row>
           <Row>
-            <Col xs={12} className="d-flex flex-row-reverse">
-              <Button
-                variant="dark"
-                size="sm"
-                className="me-2"
-                onClick={() => {
-                  setIsCameraOpen(true);
-                }}
-              >
-                <PiBarcodeBold /> Start Scanning
-              </Button>
-            </Col>
-          </Row>
-          <Row>
             <Col xs={12}>
-              <Table responsive table-borderless hover className="my-3">
-                <thead className="table-dark">
-                  <tr>
-                    <th
-                      style={{
-                        borderTopLeftRadius: "0.625rem",
-                      }}
-                    >
-                      Cod.
-                    </th>
-                    <th>Producto</th>
-                    <th>Ud.</th>
-                    <th>Precio</th>
-                    <th
-                      style={{
-                        borderTopRightRadius: "0.625rem",
-                      }}
-                    >
-                      Importe
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="align-middle">
-                  {productos.map((producto) => (
-                    <tr key={producto.id}>
-                      <td>{producto.barcode}</td>
-                      <td>{producto.name}</td>
-                      <td>{producto.quantity}</td>
-                      <td>{producto.price} €</td>
-                      <td>{producto.price * producto.quantity} €</td>
+              {!isMobile ? (
+                <Table responsive table-borderless hover className="my-3">
+                  <thead className="table-dark">
+                    <tr>
+                      <th
+                        style={{
+                          borderTopLeftRadius: "0.625rem",
+                        }}
+                      >
+                        Cod.
+                      </th>
+                      <th>Producto</th>
+                      <th>Ud.</th>
+                      <th>Precio</th>
+                      <th
+                        style={{
+                          borderTopRightRadius: "0.625rem",
+                        }}
+                      >
+                        Importe
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </Table>
+                  </thead>
+                  <tbody className="align-middle">
+                    {productos.map((producto) => (
+                      <tr key={producto.id}>
+                        <td>{producto.barcode}</td>
+                        <td>{producto.name}</td>
+                        <td>{producto.quantity}</td>
+                        <td>{producto.price} €</td>
+                        <td>{producto.price * producto.quantity} €</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </Table>
+              ) : (
+                <Table responsive table-borderless hover className="my-3">
+                  <thead className="table-dark">
+                    <tr>
+                      <th
+                        style={{
+                          borderTopLeftRadius: "0.625rem",
+                        }}
+                      >
+                        Cod.
+                      </th>
+                      <th>Ud.</th>
+                      <th
+                        style={{
+                          borderTopRightRadius: "0.625rem",
+                        }}
+                      >
+                        Importe
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="align-middle">
+                    {productos.map((producto) => (
+                      <tr key={producto.id}>
+                        <td>{producto.barcode}</td>
+                        <td>{producto.quantity}</td>
+                        <td>{producto.price * producto.quantity} €</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </Table>
+              )}
             </Col>
           </Row>
           <Row>
@@ -192,9 +233,7 @@ export const NewAlbaran: React.FC = () => {
               xs={12}
               className="d-flex justify-content-between flex-wrap gap-2 flex-row-reverse"
             >
-              <div>
-                <SaveButton />
-              </div>
+              <div></div>
             </Col>
           </Row>
           {/* ✅ MODAL SUCCESS */}
@@ -241,6 +280,16 @@ export const NewAlbaran: React.FC = () => {
           </Modal>
         </Container>
       </Container>
+      <Modal show={isCameraOpen} onHide={() => setIsCameraOpen(false)}>
+        <Modal.Body>
+          {isCameraOpen && <BarScan onScan={handleScan} />}
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setIsCameraOpen(false)}>
+            Cerrar
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </>
   );
 };

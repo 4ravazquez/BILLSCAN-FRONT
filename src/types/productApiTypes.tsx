@@ -5,4 +5,5 @@ export interface ProductType {
   barcode: string;
   description: string;
   price: number;
+  quantity?: number;
 }

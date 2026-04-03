@@ -22,13 +22,7 @@ export const SaveButton = ({ onClick, ...props }: Props) => {
   };
 
   return (
-    <Button
-      variant="success"
-      size="sm"
-      className="me-2"
-      onClick={handleClick}
-      {...props}
-    >
+    <Button variant="success" size="sm" onClick={handleClick} {...props}>
       Save
     </Button>
   );

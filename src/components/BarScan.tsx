@@ -6,6 +6,7 @@ export const BarScan = ({ onScan }) => {
       <BarcodeScanner
         width={500}
         height={500}
+        facingMode="environment"
         onUpdate={(err, result) => {
           console.log(result);
           if (result) {
