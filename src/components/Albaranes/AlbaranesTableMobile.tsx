@@ -19,7 +19,6 @@ export const AlbaranesTableMobile = ({
           >
             Albaran
           </th>
-          <th>Fecha</th>
           <th>Empresa</th>
           <th
             style={{
@@ -39,7 +38,6 @@ export const AlbaranesTableMobile = ({
             style={{ cursor: "pointer" }}
           >
             <td>{albaran.billNumber}</td>
-            <td>{albaran.date.toISOString().split("T")[0]}</td>
             <td>{albaran.enterprise}</td>
             <td>{albaran.total} €</td>
           </tr>
