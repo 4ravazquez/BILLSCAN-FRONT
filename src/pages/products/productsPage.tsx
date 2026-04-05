@@ -114,7 +114,11 @@ export const ProductsPage = () => {
       ) : (
         <Container className="py-5">
           <Row>
-            <Col xs={6} className="d-flex flex-column justify-content-end">
+            <Col
+              xs={12}
+              md={6}
+              className="d-flex flex-column justify-content-end"
+            >
               <h1>Productos</h1>
               <p>
                 Mostrando {currentProducts.length} de {filteredProducts.length}{" "}
@@ -122,7 +126,8 @@ export const ProductsPage = () => {
               </p>
             </Col>
             <Col
-              xs={6}
+              xs={12}
+              md={6}
               className="d-flex justify-content-end align-items-end mt-2 mt-md-0 gap-2"
             >
               <Form.Control

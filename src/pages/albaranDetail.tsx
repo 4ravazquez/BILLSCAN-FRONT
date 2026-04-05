@@ -12,6 +12,7 @@ import { DownloadButton } from "../components/Albaranes/DownloadButton";
 import { AlbaranDetailTable } from "../components/Albaranes/AlbaranDetailTable";
 import type { ProductType } from "../types/productApiTypes";
 
+// Mover a interfaces
 type ProductWithQuantity = ProductType & {
   quantity: number;
 };
@@ -23,11 +24,10 @@ export const AlbaranDetail = ({ products }: { products: ProductType[] }) => {
   const albaranApi = new Albaran();
 
   const [isEditing, setIsEditing] = useState(false);
-
-  const productsWithQty: ProductWithQuantity[] = products.map((product) => ({
-    ...product,
-    quantity: 0,
-  }));
+  const [productsWithQty, setProductsWithQty] = useState<ProductWithQuantity[]>(
+    [],
+  );
+  const apiProducts = new Product();
 
   useEffect(() => {
     const fetchAlbaran = async () => {
@@ -38,6 +38,20 @@ export const AlbaranDetail = ({ products }: { products: ProductType[] }) => {
 
     fetchAlbaran();
   }, [id]);
+
+  useEffect(() => {
+    const getProducts = async () => {
+      const unrealProducts = await apiProducts.getAllProducts();
+      const productsWithQty: ProductWithQuantity[] = unrealProducts.map(
+        (product) => ({
+          ...product,
+          quantity: 0,
+        }),
+      );
+      setProductsWithQty(productsWithQty.slice(0, 10));
+    };
+    getProducts();
+  }, []);
 
   return (
     <>
