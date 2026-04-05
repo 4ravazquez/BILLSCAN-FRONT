@@ -158,12 +158,13 @@ export const ProductsPage = () => {
             </Col>
           </Row>
           <Row className="mt-4">
-            <Col xs={6}>
+            <Col
+              xs={12}
+              className="d-flex flex-wrap justify-content-between align-items-center"
+            >
               <span>
                 Página {currentPage} de {totalPages}
               </span>
-            </Col>
-            <Col xs={6} className="d-flex justify-content-end">
               <Pagination>
                 <Pagination.First onClick={() => setCurrentPage(1)} />
 
