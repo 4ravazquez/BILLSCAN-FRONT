@@ -21,7 +21,7 @@ export const NavbarDesktop = () => {
           <Nav.Link as={Link} to="/products">
             Productos
           </Nav.Link>
-          <Nav.Link>
+          <Nav.Link as={Link} to="/">
             <span className="material-symbols-outlined">Logout</span>
           </Nav.Link>
         </Nav>

@@ -1,23 +1,26 @@
 import { Link } from "react-router-dom";
-import "./navbarMobile.css";
 import { Container, Nav, Navbar } from "react-bootstrap";
+import { BiReceipt } from "react-icons/bi";
+import { PiTrolleySuitcase } from "react-icons/pi";
+import { PiBarcodeBold } from "react-icons/pi";
+import { HiOutlineLogout } from "react-icons/hi";
 
 export const NavbarMobile = () => {
   return (
     <Navbar className="bg-body-tertiary">
-      <Container className="p-0">
-        <Nav className="flex justify-around items-center w-full">
+      <Container>
+        <Nav className="d-flex justify-space-between">
           <Nav.Link as={Link} to="/albaranes">
-            <span className="material-symbols-outlined">receipt</span>
+            <BiReceipt />
           </Nav.Link>
           <Nav.Link as={Link} to="/products">
-            <span className="material-symbols-outlined">trolley</span>
+            <PiTrolleySuitcase />
           </Nav.Link>
-          <Nav.Link>
-            <span className="material-symbols-outlined">barcode_scanner</span>
+          <Nav.Link as={Link} to="/albaranes/create">
+            <PiBarcodeBold />
           </Nav.Link>
-          <Nav.Link>
-            <span className="material-symbols-outlined">logout</span>
+          <Nav.Link as={Link} to="/">
+            <HiOutlineLogout />
           </Nav.Link>
         </Nav>
       </Container>
