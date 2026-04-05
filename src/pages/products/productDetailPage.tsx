@@ -69,7 +69,7 @@ export const ProductDetail: React.FC = () => {
               <div>
                 {!isEditing ? (
                   <>
-                    <EditButton onClick={() => setIsEditing(true)} />
+                    <EditButton onClick={() => setIsEditing(true)} className=""/>
                     <DeleteButton showText={true} minimalStyle={false} />
                   </>
                 ) : (
