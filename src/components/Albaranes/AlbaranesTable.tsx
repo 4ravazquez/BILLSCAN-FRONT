@@ -22,10 +22,11 @@ export const AlbaranesTable = ({
           </th>
           <th>Fecha</th>
           <th>Empresa</th>
-          <th>Total</th>
+          <th style={{ minWidth: "6rem" }}>Total</th>
           <th
             style={{
               borderTopRightRadius: "0.625rem",
+              width: "6rem",
             }}
           >
             Actions

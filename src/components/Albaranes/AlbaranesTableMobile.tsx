@@ -23,6 +23,7 @@ export const AlbaranesTableMobile = ({
           <th
             style={{
               borderTopRightRadius: "0.625rem",
+              minWidth: "6rem",
             }}
           >
             Total

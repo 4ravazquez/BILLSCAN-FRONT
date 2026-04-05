@@ -14,7 +14,13 @@ export const AlbaranDetailTable = () => {
           </th>
           <th>Producto</th>
           <th>Ud.</th>
-          <th>Precio</th>
+          <th
+            style={{
+              width: "6rem",
+            }}
+          >
+            Precio
+          </th>
           <th
             style={{
               borderTopRightRadius: "0.625rem",
