@@ -15,7 +15,7 @@ export const NewAlbaranButton = (props: Props) => {
     <Button
       variant="dark"
       size="sm"
-      className="me-2"
+      className="mb-3"
       onClick={handleClick}
       {...props}
     >
