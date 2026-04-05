@@ -54,7 +54,11 @@ export const DeleteButton = ({
   return (
     <Button
       variant="outline-danger"
-      style={minimalStyle ? { border: "none", boxShadow: "none" } : {}}
+      style={
+        minimalStyle
+          ? { border: "none", boxShadow: "none" }
+          : { fontSize: "14px" }
+      }
       className="d-inline-block"
       onClick={handleClick}
     >
