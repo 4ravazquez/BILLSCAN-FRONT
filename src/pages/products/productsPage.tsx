@@ -128,7 +128,7 @@ export const ProductsPage = () => {
             <Col
               xs={12}
               md={6}
-              className="d-flex justify-content-end align-items-end mt-2 mt-md-0 gap-2"
+              className="d-flex justify-content-end align-items-end mt-2 mt-md-0 gap-2 flex-wrap"
             >
               <Form.Control
                 type="text"
