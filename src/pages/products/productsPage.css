@@ -1,10 +1,10 @@
 .page-link {
   color: black !important;
   border: none !important;
-  background-color: transparent !important;
 }
 
-.page-item.active {
-  border: 2px solid black !important;
-  font-weight: 500 !important;
+.pagination .page-item.active .page-link {
+  background-color: black;
+  color: white !important;
+  font-weight: 500;
 }

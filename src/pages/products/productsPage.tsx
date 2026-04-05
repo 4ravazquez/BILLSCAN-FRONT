@@ -1,3 +1,4 @@
+import "./productsPage.css";
 import { useEffect, useState } from "react";
 import { ProductTable } from "../../components/products/table";
 import { Product } from "../../api/apiProductos";
@@ -5,7 +6,6 @@ import type { ProductType } from "../../types/productApiTypes";
 import { Col, Container, Row, Pagination, Form, Button } from "react-bootstrap";
 import { ProductTableMobile } from "../../components/products/tableMobile";
 import { FaPlus } from "react-icons/fa6";
-import "./productsPage.css";
 
 export const ProductsPage = () => {
   const [products, setProducts] = useState<ProductType[]>([]);
