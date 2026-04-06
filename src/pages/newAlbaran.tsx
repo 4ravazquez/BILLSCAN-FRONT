@@ -7,7 +7,7 @@ import {
   Modal,
   Form,
 } from "react-bootstrap";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { IoChevronBack } from "react-icons/io5";
 import { useEffect, useState } from "react";
 import { BarScan } from "../components/BarScan";
@@ -20,6 +20,7 @@ export const NewAlbaran: React.FC = () => {
   const [productos, setProductos] = useState<ProductType[]>([]);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const navigate = useNavigate();
   useEffect(() => {
     const checkSize = () => setIsMobile(window.innerWidth < 768);
     checkSize();
@@ -95,6 +96,10 @@ export const NewAlbaran: React.FC = () => {
     setShowSuccess(true);
   };
 
+  const handleGuardarAlbaran = () => {
+    navigate("/albaranes");
+  };
+
   return (
     <>
       <Container className="py-4 pe-0">
@@ -107,7 +112,7 @@ export const NewAlbaran: React.FC = () => {
         </Row>
         <Row className="m-0">
           <Col xs={12} className="d-flex flex-row-reverse pe-0">
-            <BotonGuardarAlbaran />
+            <BotonGuardarAlbaran onClick={handleGuardarAlbaran} />
             <Button
               variant="dark"
               size="sm"
