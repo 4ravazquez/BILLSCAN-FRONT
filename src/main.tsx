@@ -10,7 +10,6 @@ import { Albaranes } from "./pages/albaranes";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { AlbaranDetail } from "./pages/albaranDetail";
 import { NewAlbaran } from "./pages/newAlbaran";
-import { ProductNew } from "./pages/products/productNew";
 import { Home } from "./pages/home";
 
 createRoot(document.getElementById("root")!).render(
@@ -20,8 +19,14 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/" element={<Home />} />
         <Route element={<AppLayout />}>
           <Route path="/products" element={<ProductsPage />} />
-          <Route path="/products/:id" element={<ProductDetail />} />
-          <Route path="/products/create" element={<ProductNew />} />
+          <Route
+            path="/products/:id"
+            element={<ProductDetail isCreatePage={false} />}
+          />
+          <Route
+            path="/products/create"
+            element={<ProductDetail isCreatePage={true} />}
+          />
           <Route path="/albaranes" element={<Albaranes />} />
           <Route
             path="/albaranes/:id"

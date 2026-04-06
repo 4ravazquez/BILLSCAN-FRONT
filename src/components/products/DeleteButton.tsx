@@ -57,7 +57,7 @@ export const DeleteButton = ({
       style={
         minimalStyle
           ? { border: "none", boxShadow: "none" }
-          : { fontSize: "14px" }
+          : { fontSize: "14px", borderRadius: "4px", padding: "4px 8px" }
       }
       className="d-inline-block"
       onClick={handleClick}

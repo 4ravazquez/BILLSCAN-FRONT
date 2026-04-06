@@ -233,58 +233,47 @@ export const NewAlbaran: React.FC = () => {
               )}
             </Col>
           </Row>
-          <Row>
-            <Col
-              xs={12}
-              className="d-flex justify-content-between flex-wrap gap-2 flex-row-reverse"
-            >
-              <div></div>
-            </Col>
-          </Row>
-          {/* ✅ MODAL SUCCESS */}
-          <Modal show={showSuccess} onHide={() => setShowSuccess(false)}>
-            <Modal.Header closeButton>
-              <Modal.Title>Producto añadido</Modal.Title>
-            </Modal.Header>
-            <Modal.Body>El producto se ha añadido correctamente.</Modal.Body>
-          </Modal>
-
-          {/* ❌ MODAL ERROR */}
-          <Modal show={showError} onHide={() => setShowError(false)}>
-            <Modal.Header closeButton>
-              <Modal.Title>Error</Modal.Title>
-            </Modal.Header>
-            <Modal.Body>Ha ocurrido un error al escanear.</Modal.Body>
-          </Modal>
-
-          {/* 🆕 MODAL CREAR PRODUCTO */}
-          <Modal show={showNoExiste} onHide={() => setShowNoExiste(false)}>
-            <Modal.Header closeButton>
-              <Modal.Title>Producto no existe</Modal.Title>
-            </Modal.Header>
-            <Modal.Body>
-              <p>¿Deseas crear este producto?</p>
-              <Form.Control
-                type="text"
-                placeholder="Nombre del producto"
-                value={nuevoNombre}
-                onChange={(e) => setNuevoNombre(e.target.value)}
-              />
-            </Modal.Body>
-            <Modal.Footer>
-              <Button
-                variant="secondary"
-                onClick={() => setShowNoExiste(false)}
-              >
-                Cancelar
-              </Button>
-              <Button variant="primary" onClick={crearProducto}>
-                Crear y añadir
-              </Button>
-            </Modal.Footer>
-          </Modal>
         </Container>
       </Container>
+      {/* ✅ MODAL SUCCESS */}
+      <Modal show={showSuccess} onHide={() => setShowSuccess(false)}>
+        <Modal.Header closeButton>
+          <Modal.Title>Producto añadido</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>El producto se ha añadido correctamente.</Modal.Body>
+      </Modal>
+
+      {/* ❌ MODAL ERROR */}
+      <Modal show={showError} onHide={() => setShowError(false)}>
+        <Modal.Header closeButton>
+          <Modal.Title>Error</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>Ha ocurrido un error al escanear.</Modal.Body>
+      </Modal>
+
+      {/* 🆕 MODAL CREAR PRODUCTO */}
+      <Modal show={showNoExiste} onHide={() => setShowNoExiste(false)}>
+        <Modal.Header closeButton>
+          <Modal.Title>Producto no existe</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <p>¿Deseas crear este producto?</p>
+          <Form.Control
+            type="text"
+            placeholder="Nombre del producto"
+            value={nuevoNombre}
+            onChange={(e) => setNuevoNombre(e.target.value)}
+          />
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setShowNoExiste(false)}>
+            Cancelar
+          </Button>
+          <Button variant="primary" onClick={crearProducto}>
+            Crear y añadir
+          </Button>
+        </Modal.Footer>
+      </Modal>
       <Modal
         show={isCameraOpen}
         onHide={() => setIsCameraOpen(false)}

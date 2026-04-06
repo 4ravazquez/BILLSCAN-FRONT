@@ -6,6 +6,7 @@ import type { ProductType } from "../../types/productApiTypes";
 import { Col, Container, Row, Pagination, Form, Button } from "react-bootstrap";
 import { ProductTableMobile } from "../../components/products/tableMobile";
 import { FaPlus } from "react-icons/fa6";
+import { useNavigate } from "react-router-dom";
 
 export const ProductsPage = () => {
   const [products, setProducts] = useState<ProductType[]>([]);
@@ -14,6 +15,7 @@ export const ProductsPage = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
+  const navigate = useNavigate();
 
   // SearchBar
   const [searchTerm, setSearchTerm] = useState("");
@@ -143,6 +145,9 @@ export const ProductsPage = () => {
                 variant="dark"
                 size="sm"
                 className="d-inline-block h-auto mb-3 px-2 py-2 border-0"
+                onClick={() => {
+                  navigate("/products/create");
+                }}
               >
                 <FaPlus /> Producto
               </Button>

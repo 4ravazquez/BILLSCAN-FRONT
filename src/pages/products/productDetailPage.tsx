@@ -10,7 +10,9 @@ import { CancelButton } from "../../components/productDetail/CancelButton";
 import { SaveButton } from "../../components/productDetail/SaveButton";
 import { EditButton } from "../../components/productDetail/EditButton";
 
-export const ProductDetail: React.FC = () => {
+export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
+  isCreatePage = false,
+}) => {
   const { id } = useParams<{ id: string }>();
   const [product, setProduct] = useState<ProductType | null>(null);
   const productApi = new Product();
@@ -28,13 +30,24 @@ export const ProductDetail: React.FC = () => {
         navigate("/products");
       }
     };
-
-    fetchProduct();
+    if (!isCreatePage) {
+      fetchProduct();
+    } else {
+      setProduct({
+        name: "",
+        price: 0,
+        description: "",
+        image: "",
+        barcode: "",
+      });
+      setLoading(false);
+      setIsEditing(true);
+    }
   }, [id]);
 
   return (
     <>
-      {loading || product === null ? (
+      {loading || (product === null && !isCreatePage) ? (
         <p>Producto no encontrado</p>
       ) : (
         <Container className="py-5 mb-5">
@@ -57,6 +70,7 @@ export const ProductDetail: React.FC = () => {
                 <Form.Control
                   type="text"
                   value={product.name}
+                  placeholder="Nombre del producto"
                   className="flex-grow-1"
                   onChange={(e) =>
                     setProduct({ ...product, name: e.target.value })
@@ -69,8 +83,15 @@ export const ProductDetail: React.FC = () => {
               <div>
                 {!isEditing ? (
                   <>
-                    <EditButton onClick={() => setIsEditing(true)} className=""/>
-                    <DeleteButton showText={true} minimalStyle={false} />
+                    <EditButton
+                      onClick={() => setIsEditing(true)}
+                      className="me-2"
+                    />
+                    <DeleteButton
+                      showText={true}
+                      minimalStyle={false}
+                      className="p-1"
+                    />
                   </>
                 ) : (
                   <div className="d-flex d-inline-block">
@@ -89,7 +110,7 @@ export const ProductDetail: React.FC = () => {
                 {isEditing ? (
                   <Form.Control
                     type="text"
-                    placeholder="Image URL"
+                    placeholder="URL de la imagen"
                     value={product.image}
                     onChange={(e) =>
                       setProduct({ ...product, image: e.target.value })
@@ -151,6 +172,7 @@ export const ProductDetail: React.FC = () => {
                     <Form.Control
                       as="textarea"
                       rows={4}
+                      placeholder="Descripción del producto"
                       value={product.description}
                       onChange={(e) =>
                         setProduct({ ...product, description: e.target.value })
