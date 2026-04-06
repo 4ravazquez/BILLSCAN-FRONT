@@ -9,6 +9,7 @@ import { DeleteButton } from "../../components/products/DeleteButton";
 import { CancelButton } from "../../components/productDetail/CancelButton";
 import { SaveButton } from "../../components/productDetail/SaveButton";
 import { EditButton } from "../../components/productDetail/EditButton";
+import { CrearProductoButton } from "../../components/productDetail/crearProductoButton";
 
 export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
   isCreatePage = false,
@@ -45,6 +46,14 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
     }
   }, [id]);
 
+  const handleCrearProducto = () => {
+    try {
+      navigate("/products");
+    } catch (error) {
+      console.error("Error creando producto:", error);
+    }
+  };
+
   return (
     <>
       {loading || (product === null && !isCreatePage) ? (
@@ -64,6 +73,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
           <Row className="mb-3">
             <Col
               xs={12}
+              md={7}
               className="d-flex  align-items-center justify-content-between gap-2"
             >
               {isEditing ? (
@@ -71,7 +81,6 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                   type="text"
                   value={product.name}
                   placeholder="Nombre del producto"
-                  className="flex-grow-1"
                   onChange={(e) =>
                     setProduct({ ...product, name: e.target.value })
                   }
@@ -79,27 +88,31 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
               ) : (
                 <h1 className="title mb-0 flex-grow-1">{product.name}</h1>
               )}
-
-              <div>
-                {!isEditing ? (
-                  <>
-                    <EditButton
-                      onClick={() => setIsEditing(true)}
-                      className="me-2"
-                    />
-                    <DeleteButton
-                      showText={true}
-                      minimalStyle={false}
-                      className="p-1"
-                    />
-                  </>
-                ) : (
-                  <div className="d-flex d-inline-block">
+            </Col>
+            <Col
+              xs={12}
+              md={5}
+              className="d-flex  align-items-center justify-content-end gap-2 flex-wrap"
+            >
+              {!isEditing ? (
+                <>
+                  <EditButton onClick={() => setIsEditing(true)} />
+                  <DeleteButton
+                    showText={true}
+                    minimalStyle={false}
+                    className="p-1"
+                  />
+                </>
+              ) : (
+                <div className="d-flex gap-2 flex-wrap">
+                  {!isCreatePage ? (
                     <SaveButton onClick={() => setIsEditing(false)} />
-                    <CancelButton onClick={() => setIsEditing(false)} />
-                  </div>
-                )}
-              </div>
+                  ) : (
+                    <CrearProductoButton onClick={handleCrearProducto} />
+                  )}
+                  <CancelButton onClick={() => setIsEditing(false)} />
+                </div>
+              )}
             </Col>
           </Row>
 

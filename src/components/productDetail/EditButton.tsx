@@ -5,7 +5,7 @@ type Props = ButtonProps;
 
 export const EditButton = (props: Props) => {
   return (
-    <Button variant="outline-secondary" size="sm" className="me-2" {...props}>
+    <Button variant="outline-secondary" size="sm" {...props}>
       <FiEdit2 /> Edit
     </Button>
   );
