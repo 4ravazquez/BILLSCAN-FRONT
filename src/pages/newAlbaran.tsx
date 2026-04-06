@@ -280,14 +280,24 @@ export const NewAlbaran: React.FC = () => {
           </Modal>
         </Container>
       </Container>
-      <Modal show={isCameraOpen} onHide={() => setIsCameraOpen(false)}>
-        <Modal.Body>
+      <Modal
+        show={isCameraOpen}
+        onHide={() => setIsCameraOpen(false)}
+        backdrop="static"
+      >
+        <Modal.Header className="p-1">
+          <Button
+            className="p-0 borderless"
+            onClick={() => setIsCameraOpen(false)}
+          >
+            Cancelar
+          </Button>
+        </Modal.Header>
+        <Modal.Body className="p-0 m-0">
           {isCameraOpen && <BarScan onScan={handleScan} />}
         </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onClick={() => setIsCameraOpen(false)}>
-            Cerrar
-          </Button>
+        <Modal.Footer className="justify-content-center">
+          Escanéa el código de barras
         </Modal.Footer>
       </Modal>
     </>

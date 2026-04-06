@@ -4,14 +4,14 @@ export const BarScan = ({ onScan }) => {
   return (
     <>
       <BarcodeScanner
-        width={500}
-        height={500}
         facingMode="environment"
         onUpdate={(err, result) => {
-          console.log(result);
           if (result) {
             onScan(result.text);
           }
+          /*if (result && result.format === "EAN_13") {
+            onScan(result.text);
+          }*/
         }}
       />
     </>
