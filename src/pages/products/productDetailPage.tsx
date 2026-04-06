@@ -1,5 +1,14 @@
 import "./productDetailPage.css";
-import { Container, Row, Col, Card, Form, Image } from "react-bootstrap";
+import {
+  Container,
+  Row,
+  Col,
+  Card,
+  Form,
+  Image,
+  Modal,
+  Button,
+} from "react-bootstrap";
 import { useParams, Link, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import type { ProductType } from "../../types/productApiTypes";
@@ -10,6 +19,8 @@ import { CancelButton } from "../../components/productDetail/CancelButton";
 import { SaveButton } from "../../components/productDetail/SaveButton";
 import { EditButton } from "../../components/productDetail/EditButton";
 import { CrearProductoButton } from "../../components/productDetail/crearProductoButton";
+import { ProductScan } from "../../components/products/ProductScan";
+import { PiBarcodeBold } from "react-icons/pi";
 
 export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
   isCreatePage = false,
@@ -21,6 +32,25 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
   const navigate = useNavigate();
 
   const [isEditing, setIsEditing] = useState(false);
+
+  // Escáner y modales
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
+  const [showScanSuccess, setShowScanSuccess] = useState(false);
+  const [showScanError, setShowScanError] = useState(false);
+
+  const handleScan = (barcode: string) => {
+    try {
+      if (!barcode) throw new Error("No barcode detected");
+
+      setProduct((prev) => (prev ? { ...prev, barcode } : null));
+
+      setIsScannerOpen(false);
+      setShowScanSuccess(true);
+    } catch (error) {
+      setIsScannerOpen(false);
+      setShowScanError(true);
+    }
+  };
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -151,9 +181,22 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 
                   <div className="detail-item">
                     <span className="label">Barcode</span>
-                    <span className="value">
-                      <span> 𝄃𝄃𝄂𝄂 </span> {product.barcode}
-                    </span>
+                    <div className="d-flex align-items-center gap-1">
+                      <PiBarcodeBold
+                        size={24}
+                        style={{
+                          display: "inline-block",
+                          cursor: isCreatePage ? "pointer" : "default",
+                          color: isCreatePage ? "#000" : "#888",
+                        }}
+                        onClick={() => {
+                          if (isCreatePage) setIsScannerOpen(true);
+                        }}
+                      />
+                      <span className="value" placeholder>
+                        {product.barcode}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="detail-item">
@@ -200,6 +243,39 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
           </Row>
         </Container>
       )}
+      {/* MODAL ESCÁNER */}
+      <Modal
+        show={isScannerOpen}
+        onHide={() => setIsScannerOpen(false)}
+        backdrop="static"
+      >
+        <Modal.Header>
+          <Modal.Title>Escanear Código de Barras</Modal.Title>
+          <Button variant="close" onClick={() => setIsScannerOpen(false)} />
+        </Modal.Header>
+        <Modal.Body className="p-0">
+          {isScannerOpen && <ProductScan onScan={handleScan} />}
+        </Modal.Body>
+        <Modal.Footer>Escanea el código de barras del producto</Modal.Footer>
+      </Modal>
+
+      {/* MODAL SUCCESS */}
+      <Modal show={showScanSuccess} onHide={() => setShowScanSuccess(false)}>
+        <Modal.Header closeButton>
+          <Modal.Title>Escaneo exitoso</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          El código de barras se ha añadido correctamente.
+        </Modal.Body>
+      </Modal>
+
+      {/* MODAL ERROR */}
+      <Modal show={showScanError} onHide={() => setShowScanError(false)}>
+        <Modal.Header closeButton>
+          <Modal.Title>Error al escanear</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>No se pudo detectar un código de barras válido.</Modal.Body>
+      </Modal>
     </>
   );
 };
