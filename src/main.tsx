@@ -11,6 +11,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import { AlbaranDetail } from "./pages/albaranDetail";
 import { NewAlbaran } from "./pages/newAlbaran";
 import { Home } from "./pages/home";
+import { Dashboard } from "./pages/dashboard";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -18,6 +19,7 @@ createRoot(document.getElementById("root")!).render(
       <Routes>
         <Route path="/" element={<Home />} />
         <Route element={<AppLayout />}>
+          <Route path="/dashboard" element={<Dashboard albaranes={[]} />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route
             path="/products/:id"

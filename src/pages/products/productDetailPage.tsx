@@ -47,11 +47,11 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
   }, [id]);
 
   const handleCrearProducto = () => {
-    try {
-      navigate("/products");
-    } catch (error) {
-      console.error("Error creando producto:", error);
+    if (product?.price === undefined || product.price < 0) {
+      alert("El precio no puede ser menor que 0");
+      return;
     }
+    navigate("/products");
   };
 
   return (
