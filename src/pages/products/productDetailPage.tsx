@@ -10,7 +10,7 @@ import {
   Button,
 } from "react-bootstrap";
 import { useParams, Link, useNavigate } from "react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ProductType } from "../../types/productApiTypes";
 import { Product } from "../../api/apiProductos";
 import { IoChevronBack } from "react-icons/io5";
@@ -33,6 +33,12 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 
   const [isEditing, setIsEditing] = useState(false);
 
+  // 📸 NUEVO: referencia al input file
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // 📸 NUEVO: guardar archivo
+  const [imageFile, setImageFile] = useState<File | null>(null);
+
   // Escáner y modales
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [showScanSuccess, setShowScanSuccess] = useState(false);
@@ -50,6 +56,18 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
       setIsScannerOpen(false);
       setShowScanError(true);
     }
+  };
+
+  // 📸 NUEVO: manejar captura de imagen
+  const handleImageCapture = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setImageFile(file);
+
+    const previewUrl = URL.createObjectURL(file);
+
+    setProduct((prev) => (prev ? { ...prev, image: previewUrl } : prev));
   };
 
   useEffect(() => {
@@ -81,6 +99,20 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
       alert("El precio no puede ser menor que 0");
       return;
     }
+
+    // 📦 NUEVO: FormData
+    const formData = new FormData();
+    if (product) {
+      formData.append("name", product.name);
+      formData.append("price", String(product.price));
+      formData.append("description", product.description);
+      formData.append("barcode", product.barcode);
+
+      if (imageFile) {
+        formData.append("image", imageFile);
+      }
+    }
+
     navigate("/products");
   };
 
@@ -150,15 +182,44 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
             {/* Img */}
             <Col xs={12} md={7} className="mb-3">
               <Card className="image-card">
-                {isEditing ? (
-                  <Form.Control
+                {/* 📸 INPUT OCULTO */}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  style={{ display: "none" }}
+                  onChange={handleImageCapture}
+                />
+                {isEditing || isCreatePage ? (
+                  /*<Form.Control
                     type="text"
                     placeholder="URL de la imagen"
                     value={product.image}
                     onChange={(e) =>
                       setProduct({ ...product, image: e.target.value })
                     }
-                  />
+                  />*/
+                  <>
+                    {product?.image ? (
+                      <Image
+                        src={product.image}
+                        alt="preview"
+                        fluid
+                        rounded
+                        className="product-image mb-2"
+                      />
+                    ) : (
+                      <span>No Image</span>
+                    )}
+
+                    <Button
+                      variant="dark"
+                      onClick={() => fileInputRef.current?.click()}
+                    >
+                      📸 Hacer foto
+                    </Button>
+                  </>
                 ) : product.image ? (
                   <Image
                     src={product.image}
