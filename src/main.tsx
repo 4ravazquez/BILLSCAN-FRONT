@@ -19,7 +19,7 @@ createRoot(document.getElementById("root")!).render(
       <Routes>
         <Route path="/" element={<Home />} />
         <Route element={<AppLayout />}>
-          <Route path="/dashboard" element={<Dashboard albaranes={[]} />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route
             path="/products/:id"

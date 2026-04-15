@@ -1,7 +1,24 @@
 import { Card, Col, Container, Row, Table } from "react-bootstrap";
 import type { AlbaranesType } from "../types/albaranesApiTypes";
+import { useEffect, useState } from "react";
+import { NewAlbaran } from "./newAlbaran";
+import { Albaran } from "../api/apiAlbaranes";
 
-export const Dashboard = ({ albaranes }: { albaranes: AlbaranesType[] }) => {
+export const Dashboard = () => {
+  const [albaranes, setAlbaranes] = useState<AlbaranesType[]>([]);
+  const [loading, setLoading] = useState();
+
+  useEffect(() => {
+    const fetchAlbaranes = async () => {
+      const data = await albaranesService.getAllAlbaranes();
+      setAlbaranes(data);
+    };
+
+    fetchAlbaranes();
+  }, []);
+
+  const albaranesService = new Albaran();
+
   return (
     <Container className="py-5">
       <Row>
@@ -33,7 +50,7 @@ export const Dashboard = ({ albaranes }: { albaranes: AlbaranesType[] }) => {
       <Row>
         <Col>
           <Container className="mt-5 p-0">
-            <h2>ÚLTIMOS ALBARANES</h2>
+            <h2 className="fs-5">ÚLTIMOS ALBARANES</h2>
             <p>Últimos Albaranes Procesados</p>
             <Table>
               <thead>

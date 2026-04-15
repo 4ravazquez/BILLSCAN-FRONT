@@ -11,6 +11,7 @@ import { CancelButton } from "../components/productDetail/CancelButton";
 import { DownloadButton } from "../components/Albaranes/DownloadButton";
 import { AlbaranDetailTable } from "../components/Albaranes/AlbaranDetailTable";
 import type { ProductType } from "../types/productApiTypes";
+import { Product } from "../api/apiProductos";
 
 // Mover a interfaces
 type ProductWithQuantity = ProductType & {

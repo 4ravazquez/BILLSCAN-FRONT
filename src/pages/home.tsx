@@ -78,7 +78,7 @@ export const Home = () => {
           </div>
         </Col>
         <Col md={12} lg={6} className="p-5">
-          <Card className="p-5">
+          <Card className="p-5 h-100 w-100">
             <h3 className="text-center mb-3">
               {isLogin ? "INICIAR SESIÓN" : "CREA TU CUENTA"}
             </h3>
