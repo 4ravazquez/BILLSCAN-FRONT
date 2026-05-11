@@ -52,7 +52,9 @@ export const Home = () => {
 
     if (!validate()) return;
 
-    setErrors({});
+    setErrors({
+      // Verificar el usuario - Fetch al endpoint de login para comprobar que existe un usuario con la combinación de usuario contraseña y me tiene que devolver un token.
+    });
 
     if (isLogin) {
       console.log("Login:", user);
