@@ -1,29 +1,37 @@
-import { faker } from "@faker-js/faker";
 import type { AlbaranesType } from "../types/albaranesApiTypes";
 
 export class Albaran {
   async getAllAlbaranes() {
-    const albaranes: AlbaranesType[] = [];
-    for (let i = 0; i < 100; i++) {
-      const albaran = {
-        id: faker.string.uuid(),
-        billNumber: faker.finance.accountNumber(5),
-        date: faker.date.past(),
-        enterprise: faker.company.name(),
-        total: parseFloat(faker.commerce.price()),
-      };
-      albaranes.push(albaran);
+    const token = localStorage.getItem("token");
+    console.log(token);
+    const fetchAlbaranes = await fetch("http://localhost:8000/api/albaranes", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (fetchAlbaranes.ok) {
+      const data = await fetchAlbaranes.json();
+      return data;
     }
-    return albaranes;
+
+    return [];
   }
-  async getAlbaran() {
-    const albaran: AlbaranesType = {
-      id: faker.string.uuid(),
-      billNumber: faker.finance.accountNumber(5),
-      date: faker.date.past(),
-      enterprise: faker.company.name(),
-      total: parseFloat(faker.commerce.price()),
-    };
-    return albaran;
+
+  async getAlbaran(id: string): Promise<AlbaranesType | null> {
+    const token = localStorage.getItem("token");
+
+    const fetchAlbaran = await fetch(
+      `http://localhost:8000/api/albaranes/${id}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    if (!fetchAlbaran.ok) return null;
+
+    return await fetchAlbaran.json();
   }
 }

@@ -72,7 +72,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 
   useEffect(() => {
     const fetchProduct = async () => {
-      const product: ProductType | null = await productApi.getProduct();
+      const product = await productApi.getProduct(String(id));
       setProduct(product);
       setLoading(false);
       if (product === null) {

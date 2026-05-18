@@ -49,7 +49,7 @@ export const ProductTable = ({ products }: { products: ProductType[] }) => {
             <td>{product.price} €</td>
             <td>
               <div className="d-flex d-inline-block">
-                <ReadButton id={"product.id"} type={"products"} />
+                <ReadButton id={product.id} type={"products"} />
                 <DeleteButton showText={false} minimalStyle={true} />
               </div>
             </td>

@@ -1,7 +1,10 @@
 export interface AlbaranesType {
   id: string;
-  billNumber: string;
+  bill_number: string;
   date: Date;
-  enterprise: string;
+  empresa: {
+    id: string;
+    name: string;
+  };
   total: number;
 }

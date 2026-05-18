@@ -38,8 +38,8 @@ export const AlbaranesTableMobile = ({
             onClick={() => navigate(`/albaranes/${albaran.id}`)}
             style={{ cursor: "pointer" }}
           >
-            <td>{albaran.billNumber}</td>
-            <td>{albaran.enterprise}</td>
+            <td>{albaran.bill_number}</td>
+            <td>{albaran.empresa.name}</td>
             <td>{albaran.total} €</td>
           </tr>
         ))}

@@ -1,12 +1,11 @@
 import { Card, Col, Container, Row, Table } from "react-bootstrap";
 import type { AlbaranesType } from "../types/albaranesApiTypes";
 import { useEffect, useState } from "react";
-import { NewAlbaran } from "./newAlbaran";
 import { Albaran } from "../api/apiAlbaranes";
 
 export const Dashboard = () => {
   const [albaranes, setAlbaranes] = useState<AlbaranesType[]>([]);
-  const [loading, setLoading] = useState();
+  const [loading, setLoading] = useState(); // arreglar
 
   useEffect(() => {
     const fetchAlbaranes = async () => {
@@ -65,9 +64,11 @@ export const Dashboard = () => {
               <tbody>
                 {albaranes.map((albaran) => (
                   <tr key={albaran.id}>
-                    <td>{albaran.billNumber}</td>
-                    <td>{albaran.date.toISOString()}</td>
-                    <td>{albaran.enterprise}</td>
+                    <td>{albaran.bill_number}</td>
+                    <td>
+                      {new Date(albaran.date).toISOString().split("T")[0]}
+                    </td>
+                    <td>{albaran.empresa.name}</td>
                     <td>{albaran.total} €</td>
                     <td>Hola</td>
                   </tr>

@@ -32,7 +32,7 @@ export const AlbaranDetail = ({ products }: { products: ProductType[] }) => {
 
   useEffect(() => {
     const fetchAlbaran = async () => {
-      const albaran = await albaranApi.getAlbaran();
+      const albaran = await albaranApi.getAlbaran(String(id));
       setAlbaran(albaran);
       setLoading(false);
     };
@@ -115,8 +115,10 @@ export const AlbaranDetail = ({ products }: { products: ProductType[] }) => {
                     </thead>
                     <tbody>
                       <tr>
-                        <th>{albaran.billNumber}</th>
-                        <th>{albaran.date.toISOString().split("T")[0]}</th>
+                        <th>{albaran.bill_number}</th>
+                        <th>
+                          {new Date(albaran.date).toISOString().split("T")[0]}
+                        </th>
                       </tr>
                     </tbody>
                   </Table>

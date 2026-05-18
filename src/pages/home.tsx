@@ -47,21 +47,27 @@ export const Home = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!validate()) return;
+    // VALIDAR FORMULARIO
+    const isValid = validate();
+    if (!isValid) return;
 
-    setErrors({
-      // Verificar el usuario - Fetch al endpoint de login para comprobar que existe un usuario con la combinación de usuario contraseña y me tiene que devolver un token.
+    const request = await fetch(`${import.meta.env.VITE_API_URL}/api/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: user.email,
+        password: user.password,
+      }),
     });
-
-    if (isLogin) {
-      console.log("Login:", user);
-    } else {
-      console.log("Register:", user);
-    }
-
+    console.log(request);
+    if (request.ok === false) return;
+    const data = await request.json();
+    localStorage.setItem("token", data.token);
     navigate("/dashboard");
   };
 

@@ -21,8 +21,8 @@ export const Albaranes = () => {
     const term = searchTerm.toLowerCase();
 
     return (
-      albaran.enterprise?.toLowerCase().includes(term) ||
-      albaran.billNumber?.toString().toLowerCase().includes(term)
+      albaran.empresa.name?.toLowerCase().includes(term) ||
+      albaran.bill_number?.toString().toLowerCase().includes(term)
     );
   });
 

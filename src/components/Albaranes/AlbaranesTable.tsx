@@ -37,12 +37,12 @@ export const AlbaranesTable = ({
       <tbody className="align-middle">
         {albaranes.map((albaran) => (
           <tr key={albaran.id}>
-            <td>{albaran.billNumber}</td>
-            <td>{albaran.date.toISOString().split("T")[0]}</td>
-            <td>{albaran.enterprise}</td>
+            <td>{albaran.bill_number}</td>
+            <td>{new Date(albaran.date).toISOString().split("T")[0]}</td>
+            <td>{albaran.empresa.name}</td>
             <td>{albaran.total} €</td>
             <td>
-              <ReadButton id={"albaran.id"} type={"albaranes"} />
+              <ReadButton id={albaran.id} type={"albaranes"} />
               <DeleteButton showText={false} minimalStyle={true} />
             </td>
           </tr>

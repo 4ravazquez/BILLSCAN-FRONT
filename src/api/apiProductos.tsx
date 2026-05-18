@@ -1,31 +1,36 @@
-import { faker } from "@faker-js/faker";
 import type { ProductType } from "../types/productApiTypes";
 
 export class Product {
   async getAllProducts() {
-    const products: ProductType[] = [];
-    for (let i = 0; i < 100; i++) {
-      const product = {
-        id: faker.string.uuid(),
-        image: faker.image.url(),
-        name: faker.commerce.productName(),
-        barcode: faker.commerce.upc(),
-        description: faker.commerce.productDescription(),
-        price: parseFloat(faker.commerce.price()),
-      };
-      products.push(product);
+    const token = localStorage.getItem("token");
+    const fetchProducts = await fetch("http://localhost:8000/api/products", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (fetchProducts.ok) {
+      const data = await fetchProducts.json();
+      return data;
     }
-    return products;
+
+    return [];
   }
-  async getProduct(): Promise<ProductType | null> {
-    const product: ProductType = {
-      id: faker.string.uuid(),
-      image: faker.image.url(),
-      name: faker.commerce.productName(),
-      barcode: faker.commerce.upc(),
-      description: faker.commerce.productDescription(),
-      price: parseFloat(faker.commerce.price()),
-    };
-    return product;
+
+  async getProduct(id: string): Promise<ProductType | null> {
+    const token = localStorage.getItem("token");
+
+    const fetchProduct = await fetch(
+      `http://localhost:8000/api/products/${id}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    if (!fetchProduct.ok) return null;
+
+    return await fetchProduct.json();
   }
 }
