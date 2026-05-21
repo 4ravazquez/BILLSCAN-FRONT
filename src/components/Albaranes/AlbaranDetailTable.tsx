@@ -1,14 +1,10 @@
 import Table from "react-bootstrap/Table";
-import type { ProductType } from "../../types/productApiTypes";
-
-type ProductWithQuantity = ProductType & {
-  quantity: number;
-};
+import type { LineaAlbaranType } from "../../types/albaranLineaTypes";
 
 export const AlbaranDetailTable = ({
-  products,
+  lineas,
 }: {
-  products: ProductWithQuantity[];
+  lineas: LineaAlbaranType[];
 }) => {
   return (
     <Table responsive table-borderless hover className="my-3">
@@ -34,14 +30,13 @@ export const AlbaranDetailTable = ({
         </tr>
       </thead>
       <tbody className="align-middle">
-        {products.map((product) => (
-          <tr key={product.id}>
-            <td>{product.barcode}</td>
-            <td>{product.name}</td>
-            <td>{product.quantity}</td>
-            <td>{product.price} €</td>
-            <td>{product.price * product.quantity} €</td> // esto viene de
-            albaranLinea
+        {lineas.map((linea) => (
+          <tr key={linea.id}>
+            <td>{linea.producto.barcode}</td>
+            <td>{linea.producto.name}</td>
+            <td>{linea.quantity}</td>
+            <td>{linea.producto.price} €</td>
+            <td>{linea.importe} €</td>
           </tr>
         ))}
       </tbody>

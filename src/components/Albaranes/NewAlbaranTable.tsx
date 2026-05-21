@@ -1,6 +1,6 @@
 import Table from "react-bootstrap/Table";
 
-export const AlbaranDetailTable = () => {
+export const AlbaranNewDetailTable = () => {
   return (
     <Table responsive table-borderless hover className="my-3">
       <thead className="table-dark">

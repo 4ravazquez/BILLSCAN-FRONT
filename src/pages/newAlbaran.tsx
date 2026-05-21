@@ -15,9 +15,14 @@ import { PiBarcodeBold } from "react-icons/pi";
 import type { ProductType } from "../types/productApiTypes";
 import { faker } from "@faker-js/faker";
 import { BotonGuardarAlbaran } from "../components/Albaranes/BotonGuardarAlbaran";
+import type { LineaAlbaranType } from "../types/albaranLineaTypes";
 
 export const NewAlbaran: React.FC = () => {
-  const [productos, setProductos] = useState<ProductType[]>([]);
+  const [billNumber, setBillNumber] = useState("");
+  const [date, setDate] = useState("");
+  const [lineas, setLineas] = useState<LineaAlbaranType[]>([]);
+
+  /* const [productos, setProductos] = useState<ProductType[]>([]); */
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const navigate = useNavigate();

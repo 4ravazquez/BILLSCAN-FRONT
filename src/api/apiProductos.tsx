@@ -33,4 +33,60 @@ export class Product {
 
     return await fetchProduct.json();
   }
+
+  async createProduct(data: FormData) {
+    const token = localStorage.getItem("token");
+
+    const response = await fetch("http://localhost:8000/api/products", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: data,
+    });
+
+    if (!response.ok) {
+      throw new Error("Error creando producto");
+    }
+
+    return await response.json();
+  }
+
+  async updateProduct(id: string, data: FormData) {
+    const token = localStorage.getItem("token");
+
+    const updateProduct = await fetch(
+      `http://localhost:8000/api/products/${id}`,
+      {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: data,
+      },
+    );
+
+    if (!updateProduct.ok) {
+      throw new Error("Error updating product");
+    }
+
+    return await updateProduct.json();
+  }
+
+  async deleteProduct(id: string) {
+    const token = localStorage.getItem("token");
+
+    const response = await fetch(`http://localhost:8000/api/products/${id}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error("Error eliminando producto");
+    }
+
+    return true;
+  }
 }

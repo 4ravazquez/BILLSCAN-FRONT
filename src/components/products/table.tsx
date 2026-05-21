@@ -1,9 +1,12 @@
 import type { ProductType } from "../../types/productApiTypes";
-import { DeleteButton } from "./DeleteButton";
+import { DeleteButtonProduct } from "./DeleteButtonProduct";
 import Table from "react-bootstrap/Table";
 import { ReadButton } from "./ReadButton";
 
 export const ProductTable = ({ products }: { products: ProductType[] }) => {
+  const refresh = () => {
+    window.location.reload();
+  };
   return (
     <Table responsive table-borderless hover className="my-3">
       <thead className="table-dark">
@@ -50,7 +53,12 @@ export const ProductTable = ({ products }: { products: ProductType[] }) => {
             <td>
               <div className="d-flex d-inline-block">
                 <ReadButton id={product.id} type={"products"} />
-                <DeleteButton showText={false} minimalStyle={true} />
+                <DeleteButtonProduct
+                  refresh={refresh}
+                  id={product.id}
+                  showText={false}
+                  minimalStyle={true}
+                />
               </div>
             </td>
           </tr>

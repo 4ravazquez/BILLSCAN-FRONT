@@ -5,30 +5,26 @@ import type { AlbaranesType } from "../types/albaranesApiTypes";
 import { Albaran } from "../api/apiAlbaranes";
 import { IoChevronBack } from "react-icons/io5";
 import { EditButton } from "../components/productDetail/EditButton";
-import { DeleteButton } from "../components/products/DeleteButton";
 import { SaveButton } from "../components/productDetail/SaveButton";
 import { CancelButton } from "../components/productDetail/CancelButton";
-import { DownloadButton } from "../components/Albaranes/DownloadButton";
 import { AlbaranDetailTable } from "../components/Albaranes/AlbaranDetailTable";
-import type { ProductType } from "../types/productApiTypes";
-import { Product } from "../api/apiProductos";
+import { DeleteButtonAlbaran } from "../components/Albaranes/DeleteButtonAlbaran";
+import type { LineaAlbaranType } from "../../types/albaranLineaTypes";
+import { useNavigate } from "react-router-dom";
 
-// Mover a interfaces
-type ProductWithQuantity = ProductType & {
-  quantity: number;
-};
-
-export const AlbaranDetail = ({ products }: { products: ProductType[] }) => {
+export const AlbaranDetail = () => {
   const { id } = useParams<{ id: string }>();
   const [albaran, setAlbaran] = useState<AlbaranesType | null>(null);
+  const [lineas, setLineas] = useState<LineaAlbaranType[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const albaranApi = new Albaran();
+  const navigate = useNavigate();
 
   const [isEditing, setIsEditing] = useState(false);
-  const [productsWithQty, setProductsWithQty] = useState<ProductWithQuantity[]>(
-    [],
-  );
-  const apiProducts = new Product();
+
+  const navigateAlbaranes = () => {
+    navigate("/albaranes");
+  };
 
   useEffect(() => {
     const fetchAlbaran = async () => {
@@ -41,18 +37,19 @@ export const AlbaranDetail = ({ products }: { products: ProductType[] }) => {
   }, [id]);
 
   useEffect(() => {
-    const getProducts = async () => {
-      const unrealProducts = await apiProducts.getAllProducts();
-      const productsWithQty: ProductWithQuantity[] = unrealProducts.map(
-        (product) => ({
-          ...product,
-          quantity: 0,
-        }),
-      );
-      setProductsWithQty(productsWithQty.slice(0, 10));
+    const fetchLineas = async () => {
+      if (!id) return;
+
+      const data = await albaranApi.getLineasAlbaran(id);
+
+      if (data) {
+        setLineas(data.lineas);
+      }
+      console.log(data.lineas);
     };
-    getProducts();
-  }, []);
+
+    fetchLineas();
+  }, [id]);
 
   return (
     <>
@@ -76,9 +73,13 @@ export const AlbaranDetail = ({ products }: { products: ProductType[] }) => {
                 <div>
                   {!isEditing ? (
                     <>
-                      <DownloadButton />
                       <EditButton onClick={() => setIsEditing(true)} />
-                      <DeleteButton showText={true} minimalStyle={false} />
+                      <DeleteButtonAlbaran
+                        refresh={navigateAlbaranes}
+                        id={String(id)}
+                        showText={true}
+                        minimalStyle={false}
+                      />
                     </>
                   ) : (
                     <>
@@ -125,9 +126,7 @@ export const AlbaranDetail = ({ products }: { products: ProductType[] }) => {
                 </Col>
               </Row>
               <Row>
-                <Col xs={12}>
-                  {<AlbaranDetailTable products={productsWithQty} />}
-                </Col>
+                <Col xs={12}>{<AlbaranDetailTable lineas={lineas} />}</Col>
               </Row>
             </Container>
           </Container>

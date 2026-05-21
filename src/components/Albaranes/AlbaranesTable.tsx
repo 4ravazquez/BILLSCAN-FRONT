@@ -1,14 +1,17 @@
 import type { AlbaranesType } from "../../types/albaranesApiTypes";
 import Table from "react-bootstrap/Table";
 import { ReadButton } from "../products/ReadButton";
-import { DeleteButton } from "../products/DeleteButton";
+import { DeleteButtonAlbaran } from "./DeleteButtonAlbaran";
 
 export const AlbaranesTable = ({
   albaranes,
 }: {
   albaranes: AlbaranesType[];
 }) => {
-  console.log(albaranes);
+  const refresh = () => {
+    window.location.reload();
+  };
+
   return (
     <Table responsive table-borderless hover className="my-3">
       <thead className="table-dark">
@@ -43,7 +46,12 @@ export const AlbaranesTable = ({
             <td>{albaran.total} €</td>
             <td>
               <ReadButton id={albaran.id} type={"albaranes"} />
-              <DeleteButton showText={false} minimalStyle={true} />
+              <DeleteButtonAlbaran
+                refresh={refresh}
+                id={albaran.id}
+                showText={false}
+                minimalStyle={true}
+              />
             </td>
           </tr>
         ))}

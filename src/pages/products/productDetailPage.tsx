@@ -14,13 +14,14 @@ import { useEffect, useRef, useState } from "react";
 import type { ProductType } from "../../types/productApiTypes";
 import { Product } from "../../api/apiProductos";
 import { IoChevronBack } from "react-icons/io5";
-import { DeleteButton } from "../../components/products/DeleteButton";
+import { DeleteButtonProduct } from "../../components/products/DeleteButtonProduct";
 import { CancelButton } from "../../components/productDetail/CancelButton";
 import { SaveButton } from "../../components/productDetail/SaveButton";
 import { EditButton } from "../../components/productDetail/EditButton";
 import { CrearProductoButton } from "../../components/productDetail/crearProductoButton";
 import { ProductScan } from "../../components/products/ProductScan";
 import { PiBarcodeBold } from "react-icons/pi";
+import Swal from "sweetalert2";
 
 export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
   isCreatePage = false,
@@ -33,13 +34,14 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 
   const [isEditing, setIsEditing] = useState(false);
 
-  // 📸 NUEVO: referencia al input file
+  const navigateProducts = () => {
+    navigate("/products");
+  };
+
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // 📸 NUEVO: guardar archivo
   const [imageFile, setImageFile] = useState<File | null>(null);
 
-  // Escáner y modales
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [showScanSuccess, setShowScanSuccess] = useState(false);
   const [showScanError, setShowScanError] = useState(false);
@@ -58,7 +60,6 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
     }
   };
 
-  // 📸 NUEVO: manejar captura de imagen
   const handleImageCapture = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -94,14 +95,9 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
     }
   }, [id]);
 
-  const handleCrearProducto = () => {
-    if (product?.price === undefined || product.price < 0) {
-      alert("El precio no puede ser menor que 0");
-      return;
-    }
-
-    // 📦 NUEVO: FormData
+  const buildFormData = () => {
     const formData = new FormData();
+
     if (product) {
       formData.append("name", product.name);
       formData.append("price", String(product.price));
@@ -112,6 +108,59 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
         formData.append("image", imageFile);
       }
     }
+
+    return formData;
+  };
+
+  const handleCrearProducto = async () => {
+    try {
+      if (!product) return;
+
+      if (product.price < 0) {
+        alert("El precio no puede ser menor que 0");
+        return;
+      }
+
+      const formData = buildFormData();
+
+      const productApi = new Product();
+      await productApi.createProduct(formData);
+
+      await Swal.fire({
+        title: "Éxito!",
+        icon: "success",
+        text: "Se ha creado el producto",
+        showCloseButton: true,
+      });
+
+      navigate("/products");
+    } catch (error) {
+      await Swal.fire({
+        title: "Error",
+        icon: "error",
+        text: "No se pudo crear el producto",
+      });
+    }
+  };
+
+  const handleUpdateProduct = async () => {
+    if (!product) return;
+
+    if (product.price < 0) {
+      alert("El precio no puede ser menor que 0");
+      return;
+    }
+
+    const formData = buildFormData();
+    const productApi = new Product();
+
+    await productApi.updateProduct(String(id), formData);
+
+    await Swal.fire({
+      title: "Éxito!",
+      icon: "success",
+      text: "Tus cambios han sido guardados",
+    });
 
     navigate("/products");
   };
@@ -159,7 +208,9 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
               {!isEditing ? (
                 <>
                   <EditButton onClick={() => setIsEditing(true)} />
-                  <DeleteButton
+                  <DeleteButtonProduct
+                    refresh={navigateProducts}
+                    id={String(id)}
                     showText={true}
                     minimalStyle={false}
                     className="p-1"
@@ -168,7 +219,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
               ) : (
                 <div className="d-flex gap-2 flex-wrap">
                   {!isCreatePage ? (
-                    <SaveButton onClick={() => setIsEditing(false)} />
+                    <SaveButton onClick={handleUpdateProduct} />
                   ) : (
                     <CrearProductoButton onClick={handleCrearProducto} />
                   )}
@@ -182,7 +233,6 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
             {/* Img */}
             <Col xs={12} md={7} className="mb-3">
               <Card className="image-card">
-                {/* 📸 INPUT OCULTO */}
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -192,14 +242,6 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                   onChange={handleImageCapture}
                 />
                 {isEditing || isCreatePage ? (
-                  /*<Form.Control
-                    type="text"
-                    placeholder="URL de la imagen"
-                    value={product.image}
-                    onChange={(e) =>
-                      setProduct({ ...product, image: e.target.value })
-                    }
-                  />*/
                   <>
                     {product?.image ? (
                       <Image

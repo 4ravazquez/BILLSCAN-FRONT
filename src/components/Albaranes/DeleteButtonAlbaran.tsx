@@ -1,24 +1,28 @@
 import Swal from "sweetalert2";
 import { Button, type ButtonProps } from "react-bootstrap";
 import { MdDeleteOutline } from "react-icons/md";
+import { Albaran } from "../../api/apiAlbaranes";
 
 type Props = ButtonProps & {
+  id: string;
   showText: boolean;
   minimalStyle: boolean;
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  refresh?: () => void;
 };
 
-export const DeleteButton = ({
+export const DeleteButtonAlbaran = ({
+  id,
   showText = true,
   minimalStyle = false,
   onClick,
+  refresh,
 }: Props) => {
   const handleClick = async (e: any) => {
     // 1. Ejecuta el onClick del padre (cambia isEditing)
     if (onClick) {
       await onClick(e);
     }
-
     const swalWithBootstrapButtons = Swal.mixin({
       customClass: {
         confirmButton: "btn btn-success",
@@ -26,30 +30,32 @@ export const DeleteButton = ({
       },
       buttonsStyling: false,
     });
-    swalWithBootstrapButtons
-      .fire({
-        title: "Estás seguro?",
-        text: "¡No podrás deshacer este cambio!",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Eliminar",
-        cancelButtonText: "Cancelar",
-        reverseButtons: true,
-      })
-      .then((result) => {
-        if (result.isConfirmed)
-          swalWithBootstrapButtons.fire({
-            title: "Eliminado!",
-            text: "Este item ha sido eliminado",
-            icon: "success",
-          });
-        else if (result.dismiss === Swal.DismissReason.cancel)
-          swalWithBootstrapButtons.fire({
-            title: "Cancelado",
-            text: "Tus archivos están seguros :)",
-            icon: "error",
-          });
+    const result = await swalWithBootstrapButtons.fire({
+      title: "Estás seguro?",
+      text: "¡No podrás deshacer este cambio!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Eliminar",
+      cancelButtonText: "Cancelar",
+      reverseButtons: true,
+    });
+    /* .then(async (result) => { */
+    if (result.isConfirmed) {
+      const albaranApi = new Albaran();
+      await albaranApi.deleteAlbaran(id);
+      await swalWithBootstrapButtons.fire({
+        title: "Eliminado!",
+        text: "Este item ha sido eliminado",
+        icon: "success",
       });
+      if (refresh) refresh();
+    } else if (result.dismiss === Swal.DismissReason.cancel)
+      await swalWithBootstrapButtons.fire({
+        title: "Cancelado",
+        text: "Tus archivos están seguros :)",
+        icon: "error",
+      });
+    /*  }); */
   };
   return (
     <Button
