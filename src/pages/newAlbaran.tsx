@@ -22,7 +22,7 @@ export const NewAlbaran: React.FC = () => {
   const [date, setDate] = useState("");
   const [lineas, setLineas] = useState<LineaAlbaranType[]>([]);
 
-  /* const [productos, setProductos] = useState<ProductType[]>([]); */
+  const [productos, setProductos] = useState<ProductType[]>([]);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const navigate = useNavigate();

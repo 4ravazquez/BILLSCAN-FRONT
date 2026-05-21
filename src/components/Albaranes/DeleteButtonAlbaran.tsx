@@ -19,7 +19,6 @@ export const DeleteButtonAlbaran = ({
   refresh,
 }: Props) => {
   const handleClick = async (e: any) => {
-    // 1. Ejecuta el onClick del padre (cambia isEditing)
     if (onClick) {
       await onClick(e);
     }
@@ -39,7 +38,6 @@ export const DeleteButtonAlbaran = ({
       cancelButtonText: "Cancelar",
       reverseButtons: true,
     });
-    /* .then(async (result) => { */
     if (result.isConfirmed) {
       const albaranApi = new Albaran();
       await albaranApi.deleteAlbaran(id);
@@ -55,7 +53,6 @@ export const DeleteButtonAlbaran = ({
         text: "Tus archivos están seguros :)",
         icon: "error",
       });
-    /*  }); */
   };
   return (
     <Button
