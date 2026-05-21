@@ -19,10 +19,10 @@ import type { LineaAlbaranType } from "../types/albaranLineaTypes";
 
 export const NewAlbaran: React.FC = () => {
   const [billNumber, setBillNumber] = useState("");
-  const [date, setDate] = useState("");
   const [lineas, setLineas] = useState<LineaAlbaranType[]>([]);
+  const [albaranId, setAlbaranId] = useState<number | null>(null);
 
-  const [productos, setProductos] = useState<ProductType[]>([]);
+  /*   const [productos, setProductos] = useState<ProductType[]>([]); */
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const navigate = useNavigate();
@@ -40,15 +40,13 @@ export const NewAlbaran: React.FC = () => {
   const [showError, setShowError] = useState(false);
   const [showNoExiste, setShowNoExiste] = useState(false);
 
-  // producto temporal
-  const [barcodeActual, setBarcodeActual] = useState("");
-  const [nuevoNombre, setNuevoNombre] = useState("");
+  /*  const [barcodeActual, setBarcodeActual] = useState("");
+  const [nuevoNombre, setNuevoNombre] = useState(""); */
 
-  // Simulación base de datos
-  const fakeDB = [
+  /* const fakeDB = [
     { id: 1, barcode: "123", name: "Coca Cola", price: 2 },
     { id: 2, barcode: "456", name: "Pan", price: 1 },
-  ];
+  ]; */
 
   const handleScan = (barcode: string) => {
     try {

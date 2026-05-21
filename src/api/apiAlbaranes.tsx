@@ -53,9 +53,9 @@ export class Albaran {
 
   async createAlbaran(data: {
     bill_number: string;
-    date: string;
+    /* date: string;
     empresa_id: number;
-    user_id: number;
+    user_id: number; */
   }) {
     const token = localStorage.getItem("token");
 
@@ -79,8 +79,8 @@ export class Albaran {
     id: string,
     data: {
       date: string;
-      empresa_id: number;
-      user_id: number;
+      /*  empresa_id: number;
+      user_id: number; */
     },
   ) {
     const token = localStorage.getItem("token");

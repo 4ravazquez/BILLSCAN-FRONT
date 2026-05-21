@@ -34,6 +34,23 @@ export class Product {
     return await fetchProduct.json();
   }
 
+  async getProductByBarcode(barcode: string): Promise<ProductType | null> {
+    const token = localStorage.getItem("token");
+
+    const getByBarcode = await fetch(
+      `http://localhost:8000/api/productos/barcode/${barcode}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    if (!getByBarcode.ok) return null;
+
+    return await getByBarcode.json();
+  }
+
   async createProduct(data: FormData) {
     const token = localStorage.getItem("token");
 
@@ -67,7 +84,7 @@ export class Product {
     );
 
     if (!updateProduct.ok) {
-      throw new Error("Error updating product");
+      throw new Error("Error actualizando producto");
     }
 
     return await updateProduct.json();
