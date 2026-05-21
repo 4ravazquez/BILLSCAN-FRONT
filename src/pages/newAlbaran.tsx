@@ -12,12 +12,23 @@ import { IoChevronBack } from "react-icons/io5";
 import { useEffect, useState } from "react";
 import { BarScan } from "../components/BarScan";
 import { PiBarcodeBold } from "react-icons/pi";
-import type { ProductType } from "../types/productApiTypes";
-import { faker } from "@faker-js/faker";
+/* import { faker } from "@faker-js/faker"; */
 import { BotonGuardarAlbaran } from "../components/Albaranes/BotonGuardarAlbaran";
 import type { LineaAlbaranType } from "../types/albaranLineaTypes";
+import type { ProductType } from "../types/productApiTypes";
+
+import { Product } from "../api/apiProductos";
+import { Albaran } from "../api/apiAlbaranes";
+import { AlbaranLinea } from "../api/apiAlbaranLineas";
 
 export const NewAlbaran: React.FC = () => {
+  const productApi = new Product();
+  const albaranApi = new Albaran();
+  const albaranLineaApi = new AlbaranLinea();
+
+  const navigate = useNavigate();
+
+  // ===== STATE =====
   const [billNumber, setBillNumber] = useState("");
   const [lineas, setLineas] = useState<LineaAlbaranType[]>([]);
   const [albaranId, setAlbaranId] = useState<number | null>(null);
@@ -25,7 +36,13 @@ export const NewAlbaran: React.FC = () => {
   /*   const [productos, setProductos] = useState<ProductType[]>([]); */
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const navigate = useNavigate();
+
+  const [barcodeActual, setBarcodeActual] = useState("");
+  const [nuevoNombre, setNuevoNombre] = useState("");
+  const [newPrice, setNewPrice] = useState("");
+
+  // ===== RESPONSIVE =====
+
   useEffect(() => {
     const checkSize = () => setIsMobile(window.innerWidth < 768);
     checkSize();
@@ -34,6 +51,79 @@ export const NewAlbaran: React.FC = () => {
 
     return () => window.removeEventListener("resize", checkSize);
   }, []);
+
+  // ===== 1. CREAR ALBARÁN SOLO SI NO EXISTE =====
+  const ensureAlbaran = async () => {
+    if (albaranId) return albaranId;
+
+    const nuevo = await albaranApi.createAlbaran({
+      bill_number: billNumber,
+    });
+
+    setAlbaranId(nuevo.id);
+    return nuevo.id;
+  };
+
+  // ===== 2. SCAN =====
+  const handleScan = async (barcode: string) => {
+    try {
+      const producto = await productApi.getProductByBarcode(barcode);
+
+      if (!producto) {
+        setBarcodeActual(barcode);
+        setShowNoExiste(true);
+        return;
+      }
+
+      const id = await ensureAlbaran();
+
+      const linea = await albaranLineaApi.create({
+        producto_id: Number(producto.id),
+        quantity: 1,
+        albaran_id: id,
+      });
+
+      setLineas((prev) => {
+        const existe = prev.find((l) => l.id === linea.id);
+
+        if (existe) {
+          return prev.map((l) => (l.id === linea.id ? linea : l));
+        }
+
+        return [...prev, linea];
+      });
+
+      setShowSuccess(true);
+    } catch {
+      setShowError(true);
+    }
+  };
+
+  // ===== 3. CREAR PRODUCTO =====
+  const crearProducto = async () => {
+    try {
+      const formData = new FormData();
+
+      formData.append("barcode", barcodeActual);
+      formData.append("name", nuevoNombre);
+      formData.append("price", newPrice);
+
+      await productApi.createProduct(formData);
+
+      setShowNoExiste(false);
+      setNuevoNombre("");
+
+      handleScan(barcodeActual);
+    } catch {
+      setShowError(true);
+    }
+  };
+
+  // ===== 4. GUARDAR =====
+  const handleGuardarAlbaran = () => {
+    if (!albaranId) return;
+    navigate(`/albaranes/${albaranId}`);
+  };
 
   // modales
   const [showSuccess, setShowSuccess] = useState(false);
@@ -48,7 +138,7 @@ export const NewAlbaran: React.FC = () => {
     { id: 2, barcode: "456", name: "Pan", price: 1 },
   ]; */
 
-  const handleScan = (barcode: string) => {
+  /*   const handleScan = (barcode: string) => {
     try {
       const producto = fakeDB.find((p) => p.barcode === barcode);
 
@@ -62,17 +152,17 @@ export const NewAlbaran: React.FC = () => {
     } catch (e) {
       setShowError(true);
     }
-  };
+  }; */
 
   // Agregar producto
-  const agregarProducto = (newProduct: Partial<ProductType>) => {
+  /* const agregarProducto = (newProduct: Partial<ProductType>) => {
     const existe = productos.find((p) => p.id === newProduct.id);
 
     if (existe) {
       setProductos(
         productos.map((p) =>
           p.id === newProduct.id
-            ? { ...p, quantity: (p.quantity || 0) + 1 }
+            //? { ...p, quantity: (p.quantity || 0) + 1 }
             : p,
         ),
       );
@@ -82,10 +172,10 @@ export const NewAlbaran: React.FC = () => {
         { ...newProduct, quantity: 1 } as ProductType,
       ]);
     }
-  };
+  }; */
 
   // Crear producto si no existe
-  const crearProducto = () => {
+  /* const crearProducto = () => {
     const nuevo: Partial<ProductType> = {
       id: faker.string.uuid(),
       barcode: barcodeActual,
@@ -97,11 +187,11 @@ export const NewAlbaran: React.FC = () => {
     setShowNoExiste(false);
     setNuevoNombre("");
     setShowSuccess(true);
-  };
+  }; */
 
-  const handleGuardarAlbaran = () => {
+  /*  const handleGuardarAlbaran = () => {
     navigate("/albaranes");
-  };
+  }; */
 
   return (
     <>
@@ -155,7 +245,17 @@ export const NewAlbaran: React.FC = () => {
                 <tbody>
                   <tr>
                     <th>
-                      <span>BILL-001</span>
+                      <span>
+                        <Form.Group>
+                          <Form.Label>Nº Albarán</Form.Label>
+
+                          <Form.Control
+                            value={billNumber}
+                            onChange={(e) => setBillNumber(e.target.value)}
+                            placeholder="BILL-001"
+                          />
+                        </Form.Group>
+                      </span>
                     </th>
                     <th>
                       <span>05-09-1999</span>
@@ -191,13 +291,13 @@ export const NewAlbaran: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody className="align-middle">
-                    {productos.map((producto) => (
-                      <tr key={producto.id}>
-                        <td>{producto.barcode}</td>
-                        <td>{producto.name}</td>
-                        <td>{producto.quantity}</td>
-                        <td>{producto.price} €</td>
-                        <td>{producto.price * producto.quantity} €</td>
+                    {lineas.map((linea) => (
+                      <tr key={linea.id}>
+                        <td>{linea.producto.barcode}</td>
+                        <td>{linea.producto.name}</td>
+                        <td>{linea.quantity}</td>
+                        <td>{linea.producto.price} €</td>
+                        <td>{linea.importe} €</td>
                       </tr>
                     ))}
                   </tbody>
@@ -224,11 +324,11 @@ export const NewAlbaran: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody className="align-middle">
-                    {productos.map((producto) => (
-                      <tr key={producto.id}>
-                        <td>{producto.barcode}</td>
-                        <td>{producto.quantity}</td>
-                        <td>{producto.price * producto.quantity} €</td>
+                    {lineas.map((lineas) => (
+                      <tr key={lineas.id}>
+                        <td>{lineas.producto.barcode}</td>
+                        <td>{lineas.quantity}</td>
+                        <td>{lineas.importe} €</td>
                       </tr>
                     ))}
                   </tbody>
@@ -266,6 +366,12 @@ export const NewAlbaran: React.FC = () => {
             placeholder="Nombre del producto"
             value={nuevoNombre}
             onChange={(e) => setNuevoNombre(e.target.value)}
+          />
+          <Form.Control
+            type="number"
+            placeholder="Precio"
+            value={newPrice}
+            onChange={(e) => setNewPrice(e.target.value)}
           />
         </Modal.Body>
         <Modal.Footer>

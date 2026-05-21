@@ -52,7 +52,7 @@ export class Albaran {
   }
 
   async createAlbaran(data: {
-    bill_number: string;
+    bill_number?: string;
     /* date: string;
     empresa_id: number;
     user_id: number; */
@@ -78,7 +78,8 @@ export class Albaran {
   async updateAlbaran(
     id: string,
     data: {
-      date: string;
+      bill_number: string;
+      /* date: string; */
       /*  empresa_id: number;
       user_id: number; */
     },

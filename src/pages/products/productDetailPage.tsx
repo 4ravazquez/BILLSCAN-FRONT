@@ -296,8 +296,8 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                           if (isCreatePage) setIsScannerOpen(true);
                         }}
                       />
-                      <span className="value" placeholder>
-                        {product.barcode}
+                      <span className="value">
+                        {product?.barcode ?? "0000000000000"}
                       </span>
                     </div>
                   </div>
