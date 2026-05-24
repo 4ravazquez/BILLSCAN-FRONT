@@ -5,11 +5,9 @@ import { useNavigate } from "react-router-dom";
 type User = {
   email: string;
   password: string;
-  confirmPassword?: string;
 };
 
 export const Home = () => {
-  const [isLogin, setIsLogin] = useState(true);
   const navigate = useNavigate();
 
   const [user, setUser] = useState<User>({
@@ -20,7 +18,6 @@ export const Home = () => {
   const [errors, setErrors] = useState<{
     email?: string;
     password?: string;
-    confirmPassword?: string;
   }>({});
 
   const validate = () => {
@@ -34,11 +31,6 @@ export const Home = () => {
     // Password mínimo 8 caracteres
     if (user.password.length < 8) {
       newErrors.password = "La contraseña debe tener al menos 8 caracteres";
-    }
-
-    // Confirm password solo en registro
-    if (!isLogin && user.password !== user.confirmPassword) {
-      newErrors.confirmPassword = "Las contraseñas no coinciden";
     }
 
     setErrors(newErrors);
@@ -87,9 +79,7 @@ export const Home = () => {
         </Col>
         <Col md={12} lg={6} className="p-5">
           <Card className="p-5 h-100 w-100">
-            <h3 className="text-center mb-3">
-              {isLogin ? "INICIAR SESIÓN" : "CREA TU CUENTA"}
-            </h3>
+            <h3 className="text-center mb-3">INICIAR SESIÓN</h3>
 
             <Form onSubmit={handleSubmit} noValidate>
               <Form.Group className="mb-3">
@@ -122,40 +112,10 @@ export const Home = () => {
                 </Form.Control.Feedback>
               </Form.Group>
 
-              {/* SOLO EN REGISTRO */}
-              {!isLogin && (
-                <Form.Group className="mb-3">
-                  <Form.Label>Confirmar contraseña</Form.Label>
-                  <Form.Control
-                    type="password"
-                    value={user.confirmPassword}
-                    isInvalid={!!errors.confirmPassword}
-                    onChange={(e) =>
-                      setUser({
-                        ...user,
-                        confirmPassword: e.target.value,
-                      })
-                    }
-                    required
-                  />
-                  <Form.Control.Feedback type="invalid">
-                    {errors.confirmPassword}
-                  </Form.Control.Feedback>
-                </Form.Group>
-              )}
-
               <Button type="submit" className="w-100 mb-3">
-                {isLogin ? "Iniciar sesión" : "Registrarse"}
+                Iniciar sesión
               </Button>
             </Form>
-            <div className="text-center">
-              <span>
-                {isLogin ? "¿No tienes cuenta?" : "¿Ya tienes cuenta?"}
-              </span>{" "}
-              <Button variant="link" onClick={() => setIsLogin(!isLogin)}>
-                {isLogin ? "Regístrate" : "Inicia sesión"}
-              </Button>
-            </div>
           </Card>
         </Col>
       </Row>
