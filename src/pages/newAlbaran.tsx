@@ -9,31 +9,30 @@ import {
 } from "react-bootstrap";
 import { Link, useNavigate } from "react-router";
 import { IoChevronBack } from "react-icons/io5";
+import Swal from "sweetalert2";
 import { useEffect, useState } from "react";
 import { BarScan } from "../components/BarScan";
 import { PiBarcodeBold } from "react-icons/pi";
-/* import { faker } from "@faker-js/faker"; */
 import { BotonGuardarAlbaran } from "../components/Albaranes/BotonGuardarAlbaran";
 import type { LineaAlbaranType } from "../types/albaranLineaTypes";
-import type { ProductType } from "../types/productApiTypes";
 
 import { Product } from "../api/apiProductos";
 import { Albaran } from "../api/apiAlbaranes";
 import { AlbaranLinea } from "../api/apiAlbaranLineas";
+import { DeleteButtonAlbaranLinea } from "../components/Albaranes/DeleteButtonAlbaranLinea";
 
 export const NewAlbaran: React.FC = () => {
   const productApi = new Product();
   const albaranApi = new Albaran();
   const albaranLineaApi = new AlbaranLinea();
 
+  // ===== STATE =====
   const navigate = useNavigate();
 
-  // ===== STATE =====
   const [billNumber, setBillNumber] = useState("");
   const [lineas, setLineas] = useState<LineaAlbaranType[]>([]);
   const [albaranId, setAlbaranId] = useState<number | null>(null);
 
-  /*   const [productos, setProductos] = useState<ProductType[]>([]); */
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -52,7 +51,7 @@ export const NewAlbaran: React.FC = () => {
     return () => window.removeEventListener("resize", checkSize);
   }, []);
 
-  // ===== 1. CREAR ALBARÁN SOLO SI NO EXISTE =====
+  // ===== CREAR ALBARÁN SOLO SI NO EXISTE =====
   const ensureAlbaran = async () => {
     if (albaranId) return albaranId;
 
@@ -64,7 +63,7 @@ export const NewAlbaran: React.FC = () => {
     return nuevo.id;
   };
 
-  // ===== 2. SCAN =====
+  // ===== SCAN =====
   const handleScan = async (barcode: string) => {
     try {
       const producto = await productApi.getProductByBarcode(barcode);
@@ -99,7 +98,7 @@ export const NewAlbaran: React.FC = () => {
     }
   };
 
-  // ===== 3. CREAR PRODUCTO =====
+  // ===== CREAR PRODUCTO =====
   const crearProducto = async () => {
     try {
       const formData = new FormData();
@@ -119,7 +118,73 @@ export const NewAlbaran: React.FC = () => {
     }
   };
 
-  // ===== 4. GUARDAR =====
+  // ===== ACTUALIZAR LÍNEA =====
+  const updateQuantity = async (
+    linea: LineaAlbaranType,
+    newQuantity: number,
+  ) => {
+    try {
+      if (newQuantity < 1) return;
+
+      const updated = await albaranLineaApi.update(Number(linea.id), {
+        producto_id: Number(linea.producto.id),
+        quantity: newQuantity,
+      });
+
+      setLineas((prev) => prev.map((l) => (l.id === updated.id ? updated : l)));
+    } catch {
+      setShowError(true);
+    }
+  };
+
+  // ===== ELIMINAR LÍNEA =====
+  const handleDeleteLinea = async (id: number) => {
+    const swalWithBootstrapButtons = Swal.mixin({
+      customClass: {
+        confirmButton: "btn btn-success",
+        cancelButton: "btn btn-danger",
+      },
+      buttonsStyling: false,
+    });
+
+    const result = await swalWithBootstrapButtons.fire({
+      title: "¿Estás seguro?",
+      text: "¡No podrás deshacer este cambio!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Eliminar",
+      cancelButtonText: "Cancelar",
+      reverseButtons: true,
+    });
+
+    if (result.isConfirmed) {
+      try {
+        await albaranLineaApi.delete(id);
+
+        setLineas((prev) => prev.filter((linea) => Number(linea.id) !== id));
+
+        await swalWithBootstrapButtons.fire({
+          title: "Eliminado!",
+          text: "Este item ha sido eliminado",
+          icon: "success",
+        });
+      } catch {
+        Swal.fire({
+          title: "Error",
+          text: "No se pudo eliminar la línea",
+          icon: "error",
+        });
+      }
+    } else if (result.dismiss === Swal.DismissReason.cancel) {
+      await swalWithBootstrapButtons.fire({
+        title: "Cancelado",
+        text: "No se ha eliminado ninguna línea",
+        icon: "error",
+      });
+    }
+  };
+
+  // ===== GUARDAR =====
   const handleGuardarAlbaran = () => {
     if (!albaranId) return;
     navigate(`/albaranes/${albaranId}`);
@@ -129,69 +194,6 @@ export const NewAlbaran: React.FC = () => {
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
   const [showNoExiste, setShowNoExiste] = useState(false);
-
-  /*  const [barcodeActual, setBarcodeActual] = useState("");
-  const [nuevoNombre, setNuevoNombre] = useState(""); */
-
-  /* const fakeDB = [
-    { id: 1, barcode: "123", name: "Coca Cola", price: 2 },
-    { id: 2, barcode: "456", name: "Pan", price: 1 },
-  ]; */
-
-  /*   const handleScan = (barcode: string) => {
-    try {
-      const producto = fakeDB.find((p) => p.barcode === barcode);
-
-      if (producto) {
-        agregarProducto(producto);
-        setShowSuccess(true);
-      } else {
-        setBarcodeActual(barcode);
-        setShowNoExiste(true);
-      }
-    } catch (e) {
-      setShowError(true);
-    }
-  }; */
-
-  // Agregar producto
-  /* const agregarProducto = (newProduct: Partial<ProductType>) => {
-    const existe = productos.find((p) => p.id === newProduct.id);
-
-    if (existe) {
-      setProductos(
-        productos.map((p) =>
-          p.id === newProduct.id
-            //? { ...p, quantity: (p.quantity || 0) + 1 }
-            : p,
-        ),
-      );
-    } else {
-      setProductos([
-        ...productos,
-        { ...newProduct, quantity: 1 } as ProductType,
-      ]);
-    }
-  }; */
-
-  // Crear producto si no existe
-  /* const crearProducto = () => {
-    const nuevo: Partial<ProductType> = {
-      id: faker.string.uuid(),
-      barcode: barcodeActual,
-      name: nuevoNombre,
-      price: 0,
-    };
-
-    agregarProducto(nuevo);
-    setShowNoExiste(false);
-    setNuevoNombre("");
-    setShowSuccess(true);
-  }; */
-
-  /*  const handleGuardarAlbaran = () => {
-    navigate("/albaranes");
-  }; */
 
   return (
     <>
@@ -229,16 +231,10 @@ export const NewAlbaran: React.FC = () => {
                     <th
                       style={{
                         borderTopLeftRadius: "0.625rem",
-                      }}
-                    >
-                      Nº Albaran
-                    </th>
-                    <th
-                      style={{
                         borderTopRightRadius: "0.625rem",
                       }}
                     >
-                      Fecha
+                      Nº Albaran
                     </th>
                   </tr>
                 </thead>
@@ -248,7 +244,6 @@ export const NewAlbaran: React.FC = () => {
                       <span>
                         <Form.Group>
                           <Form.Label>Nº Albarán</Form.Label>
-
                           <Form.Control
                             value={billNumber}
                             onChange={(e) => setBillNumber(e.target.value)}
@@ -256,9 +251,6 @@ export const NewAlbaran: React.FC = () => {
                           />
                         </Form.Group>
                       </span>
-                    </th>
-                    <th>
-                      <span>05-09-1999</span>
                     </th>
                   </tr>
                 </tbody>
@@ -281,12 +273,13 @@ export const NewAlbaran: React.FC = () => {
                       <th>Producto</th>
                       <th>Ud.</th>
                       <th>Precio</th>
+                      <th>Importe</th>
                       <th
                         style={{
                           borderTopRightRadius: "0.625rem",
                         }}
                       >
-                        Importe
+                        Acciones
                       </th>
                     </tr>
                   </thead>
@@ -295,9 +288,43 @@ export const NewAlbaran: React.FC = () => {
                       <tr key={linea.id}>
                         <td>{linea.producto.barcode}</td>
                         <td>{linea.producto.name}</td>
-                        <td>{linea.quantity}</td>
+                        {/* <td>{linea.quantity}</td> */}
+                        <td>
+                          <div className="d-flex align-items-center gap-2">
+                            <Button
+                              size="sm"
+                              variant="outline-secondary"
+                              onClick={() =>
+                                updateQuantity(linea, linea.quantity - 1)
+                              }
+                            >
+                              -
+                            </Button>
+
+                            <span
+                              style={{ minWidth: "20px", textAlign: "center" }}
+                            >
+                              {linea.quantity}
+                            </span>
+
+                            <Button
+                              size="sm"
+                              variant="outline-secondary"
+                              onClick={() =>
+                                updateQuantity(linea, linea.quantity + 1)
+                              }
+                            >
+                              +
+                            </Button>
+                          </div>
+                        </td>
                         <td>{linea.producto.price} €</td>
                         <td>{linea.importe} €</td>
+                        <td>
+                          <DeleteButtonAlbaranLinea
+                            onClick={() => handleDeleteLinea(Number(linea.id))}
+                          />
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -314,21 +341,56 @@ export const NewAlbaran: React.FC = () => {
                         Cod.
                       </th>
                       <th>Ud.</th>
+                      <th>Importe</th>
                       <th
                         style={{
                           borderTopRightRadius: "0.625rem",
                         }}
                       >
-                        Importe
+                        Acciones
                       </th>
                     </tr>
                   </thead>
                   <tbody className="align-middle">
-                    {lineas.map((lineas) => (
-                      <tr key={lineas.id}>
-                        <td>{lineas.producto.barcode}</td>
-                        <td>{lineas.quantity}</td>
-                        <td>{lineas.importe} €</td>
+                    {lineas.map((linea) => (
+                      <tr key={linea.id}>
+                        <td>{linea.producto.barcode}</td>
+                        {/* <td>{linea.quantity}</td> */}
+                        <td>
+                          <div className="d-flex align-items-center gap-2">
+                            <Button
+                              size="sm"
+                              variant="outline-secondary"
+                              onClick={() =>
+                                updateQuantity(linea, linea.quantity - 1)
+                              }
+                            >
+                              -
+                            </Button>
+
+                            <span
+                              style={{ minWidth: "20px", textAlign: "center" }}
+                            >
+                              {linea.quantity}
+                            </span>
+
+                            <Button
+                              size="sm"
+                              variant="outline-secondary"
+                              onClick={() =>
+                                updateQuantity(linea, linea.quantity + 1)
+                              }
+                            >
+                              +
+                            </Button>
+                          </div>
+                        </td>
+                        <td>{linea.importe} €</td>
+                        <td>
+                          <DeleteButtonAlbaranLinea
+                            onClick={() => handleDeleteLinea(Number(linea.id))}
+                          />
+                        </td>
                       </tr>
                     ))}
                   </tbody>

@@ -9,15 +9,20 @@ import { SaveButton } from "../components/productDetail/SaveButton";
 import { CancelButton } from "../components/productDetail/CancelButton";
 import { AlbaranDetailTable } from "../components/Albaranes/AlbaranDetailTable";
 import { DeleteButtonAlbaran } from "../components/Albaranes/DeleteButtonAlbaran";
-import type { LineaAlbaranType } from "../../types/albaranLineaTypes";
+import type { LineaAlbaranType } from "../types/albaranLineaTypes";
 import { useNavigate } from "react-router-dom";
+import { AlbaranLinea } from "../api/apiAlbaranLineas";
 
 export const AlbaranDetail = () => {
   const { id } = useParams<{ id: string }>();
+
   const [albaran, setAlbaran] = useState<AlbaranesType | null>(null);
   const [lineas, setLineas] = useState<LineaAlbaranType[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+
   const albaranApi = new Albaran();
+  const albaranLineaApi = new AlbaranLinea();
+
   const navigate = useNavigate();
 
   const [isEditing, setIsEditing] = useState(false);
@@ -50,6 +55,34 @@ export const AlbaranDetail = () => {
 
     fetchLineas();
   }, [id]);
+
+  const updateQuantity = async (
+    linea: LineaAlbaranType,
+    newQuantity: number,
+  ) => {
+    try {
+      if (newQuantity < 1) return;
+
+      const updated = await albaranLineaApi.update(Number(linea.id), {
+        producto_id: Number(linea.producto.id),
+        quantity: newQuantity,
+      });
+
+      setLineas((prev) => prev.map((l) => (l.id === updated.id ? updated : l)));
+    } catch {
+      alert("Error actualizando línea");
+    }
+  };
+
+  const handleDeleteLinea = async (id: number) => {
+    try {
+      await albaranLineaApi.delete(id);
+
+      setLineas((prev) => prev.filter((l) => Number(l.id) !== id));
+    } catch {
+      alert("Error eliminando línea");
+    }
+  };
 
   return (
     <>
@@ -126,7 +159,16 @@ export const AlbaranDetail = () => {
                 </Col>
               </Row>
               <Row>
-                <Col xs={12}>{<AlbaranDetailTable lineas={lineas} />}</Col>
+                <Col xs={12}>
+                  {
+                    <AlbaranDetailTable
+                      lineas={lineas}
+                      isEditing={isEditing}
+                      onUpdateQuantity={updateQuantity}
+                      onDeleteLinea={handleDeleteLinea}
+                    />
+                  }
+                </Col>
               </Row>
             </Container>
           </Container>
