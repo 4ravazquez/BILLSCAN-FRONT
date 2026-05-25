@@ -32,6 +32,56 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
   const [loading, setLoading] = useState<boolean>(true);
   const navigate = useNavigate();
 
+  const [errors, setErrors] = useState<{
+    name?: string;
+    barcode?: string;
+    price?: string;
+  }>({});
+
+  const validate = async () => {
+    const newErrors: typeof errors = {};
+
+    // comprobar que name existe
+    if (!product.name || product.name.trim() === "") {
+      newErrors.name = "El nombre es obligatorio";
+    }
+
+    // price required + número + > 0
+    if (
+      product.price === undefined ||
+      product.price === null ||
+      product.price === ""
+    ) {
+      newErrors.price = "El precio es obligatorio";
+    } else if (isNaN(Number(product.price))) {
+      newErrors.price = "El precio debe ser un número";
+    } else if (Number(product.price) <= 0) {
+      newErrors.price = "El precio debe ser mayor que 0";
+    }
+
+    // barcode required + 13 dígitos
+    if (!product.barcode || product.barcode.trim() === "") {
+      newErrors.barcode = "El código de barras es obligatorio";
+    } else if (!/^\d{13}$/.test(product.barcode)) {
+      newErrors.barcode = "El código de barras debe tener 13 dígitos";
+    } else {
+      // check barcode uniqueness
+      const existingProduct = await productApi.getProductByBarcode(
+        product.barcode,
+      );
+      console.log(existingProduct);
+
+      if (existingProduct) {
+        newErrors.barcode = "Este producto ya existe";
+      }
+    }
+
+    setErrors(newErrors);
+
+    // Si no hay errores → válido
+    return Object.keys(newErrors).length === 0;
+  };
+
   const [isEditing, setIsEditing] = useState(false);
 
   const navigateProducts = () => {
@@ -116,10 +166,13 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
     try {
       if (!product) return;
 
-      if (product.price < 0) {
+      const isValid = validate();
+      if (!isValid) return;
+
+      /* if (product.price < 0) {
         alert("El precio no puede ser menor que 0");
         return;
-      }
+      } */
 
       const formData = buildFormData();
 
@@ -146,10 +199,13 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
   const handleUpdateProduct = async () => {
     if (!product) return;
 
-    if (product.price < 0) {
+    const isValid = validate();
+    if (!isValid) return;
+
+    /* if (product.price < 0) {
       alert("El precio no puede ser menor que 0");
       return;
-    }
+    } */
 
     const formData = buildFormData();
     const productApi = new Product();
@@ -188,14 +244,20 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
               className="d-flex  align-items-center justify-content-between gap-2"
             >
               {isEditing ? (
-                <Form.Control
-                  type="text"
-                  value={product.name}
-                  placeholder="Nombre del producto"
-                  onChange={(e) =>
-                    setProduct({ ...product, name: e.target.value })
-                  }
-                />
+                <Form.Group>
+                  <Form.Control
+                    type="text"
+                    value={product.name}
+                    placeholder="Nombre del producto"
+                    isInvalid={!!errors.name}
+                    onChange={(e) =>
+                      setProduct({ ...product, name: e.target.value })
+                    }
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.name}
+                  </Form.Control.Feedback>
+                </Form.Group>
               ) : (
                 <h1 className="title mb-0 flex-grow-1">{product.name}</h1>
               )}
@@ -259,7 +321,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                       variant="dark"
                       onClick={() => fileInputRef.current?.click()}
                     >
-                      📸 Hacer foto
+                      📸 Seleccionar Imagen
                     </Button>
                   </>
                 ) : product.image ? (
@@ -297,25 +359,43 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                         }}
                       />
                       <span className="value">
-                        {product?.barcode ?? "0000000000000"}
+                        {/* {product?.barcode ?? "0000000000000"} */}
+                        {product.barcode}
                       </span>
                     </div>
+                    {errors.barcode && (
+                      <div
+                        style={{
+                          color: "red",
+                          fontSize: "12px",
+                          marginTop: "4px",
+                        }}
+                      >
+                        {errors.barcode}
+                      </div>
+                    )}
                   </div>
 
                   <div className="detail-item">
                     <span className="label">Price</span>
 
                     {isEditing ? (
-                      <Form.Control
-                        type="number"
-                        value={product.price}
-                        onChange={(e) =>
-                          setProduct({
-                            ...product,
-                            price: Number(e.target.value),
-                          })
-                        }
-                      />
+                      <Form.Group>
+                        <Form.Control
+                          type="number"
+                          value={product.price}
+                          isInvalid={!!errors.price}
+                          onChange={(e) =>
+                            setProduct({
+                              ...product,
+                              price: Number(e.target.value),
+                            })
+                          }
+                        />
+                        <Form.Control.Feedback type="invalid">
+                          {errors.price}
+                        </Form.Control.Feedback>
+                      </Form.Group>
                     ) : (
                       <span className="value">{product.price} €</span>
                     )}
