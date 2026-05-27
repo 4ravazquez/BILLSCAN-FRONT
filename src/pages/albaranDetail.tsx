@@ -19,6 +19,7 @@ export const AlbaranDetail = () => {
 
   const [albaran, setAlbaran] = useState<AlbaranesType | null>(null);
   const [lineas, setLineas] = useState<LineaAlbaranType[]>([]);
+  const [editedLineas, setEditedLineas] = useState<LineaAlbaranType[]>([]); // New
   const [loading, setLoading] = useState<boolean>(true);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -60,14 +61,14 @@ export const AlbaranDetail = () => {
 
       if (data) {
         setLineas(data.lineas);
+        setEditedLineas(data.lineas); // copia editable
       }
-      console.log(data.lineas);
     };
 
     fetchLineas();
   }, [id]);
 
-  const updateQuantity = async (
+  /* const updateQuantity = async (
     linea: LineaAlbaranType,
     newQuantity: number,
   ) => {
@@ -83,6 +84,22 @@ export const AlbaranDetail = () => {
     } catch {
       alert("Error actualizando línea");
     }
+  }; */
+
+  const updateQuantity = (linea: LineaAlbaranType, newQuantity: number) => {
+    if (newQuantity < 1) return;
+
+    setEditedLineas((prev) =>
+      prev.map((l) =>
+        l.id === linea.id
+          ? {
+              ...l,
+              quantity: newQuantity,
+              importe: newQuantity * l.producto.price,
+            }
+          : l,
+      ),
+    );
   };
 
   const handleDeleteLinea = async (id: number) => {
@@ -92,6 +109,31 @@ export const AlbaranDetail = () => {
       setLineas((prev) => prev.filter((l) => Number(l.id) !== id));
     } catch {
       alert("Error eliminando línea");
+    }
+  };
+
+  const handleCancel = () => {
+    setEditedLineas(lineas); // vuelve al original
+    setIsEditing(false);
+    navigateAlbaranes();
+  };
+
+  const handleSave = async () => {
+    try {
+      await Promise.all(
+        editedLineas.map((linea) =>
+          albaranLineaApi.update(Number(linea.id), {
+            producto_id: Number(linea.producto.id),
+            quantity: linea.quantity,
+            importe: linea.quantity * linea.producto.price,
+          }),
+        ),
+      );
+
+      setLineas(editedLineas);
+      setIsEditing(false);
+    } catch {
+      alert("Error guardando cambios");
     }
   };
 
@@ -127,8 +169,8 @@ export const AlbaranDetail = () => {
                     </>
                   ) : (
                     <>
-                      <SaveButton onClick={() => setIsEditing(false)} />
-                      <CancelButton onClick={() => setIsEditing(false)} />
+                      <SaveButton onClick={handleSave} /> //funcion
+                      <CancelButton onClick={handleCancel} /> //funcion
                     </>
                   )}
                 </div>
@@ -173,14 +215,14 @@ export const AlbaranDetail = () => {
                 <Col xs={12}>
                   {isMobile ? (
                     <AlbaranDetailTableMobile
-                      lineas={lineas}
+                      lineas={editedLineas}
                       isEditing={isEditing}
                       onUpdateQuantity={updateQuantity}
                       onDeleteLinea={handleDeleteLinea}
                     />
                   ) : (
                     <AlbaranDetailTable
-                      lineas={lineas}
+                      lineas={editedLineas}
                       isEditing={isEditing}
                       onUpdateQuantity={updateQuantity}
                       onDeleteLinea={handleDeleteLinea}
