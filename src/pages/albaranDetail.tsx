@@ -12,6 +12,7 @@ import { DeleteButtonAlbaran } from "../components/Albaranes/DeleteButtonAlbaran
 import type { LineaAlbaranType } from "../types/albaranLineaTypes";
 import { useNavigate } from "react-router-dom";
 import { AlbaranLinea } from "../api/apiAlbaranLineas";
+import { AlbaranDetailTableMobile } from "../components/Albaranes/AlbaranDetailTableMobile";
 
 export const AlbaranDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -19,6 +20,7 @@ export const AlbaranDetail = () => {
   const [albaran, setAlbaran] = useState<AlbaranesType | null>(null);
   const [lineas, setLineas] = useState<LineaAlbaranType[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [isMobile, setIsMobile] = useState(false);
 
   const albaranApi = new Albaran();
   const albaranLineaApi = new AlbaranLinea();
@@ -30,6 +32,15 @@ export const AlbaranDetail = () => {
   const navigateAlbaranes = () => {
     navigate("/albaranes");
   };
+
+  useEffect(() => {
+    const checkSize = () => setIsMobile(window.innerWidth < 768);
+    checkSize();
+
+    window.addEventListener("resize", checkSize);
+
+    return () => window.removeEventListener("resize", checkSize);
+  }, []);
 
   useEffect(() => {
     const fetchAlbaran = async () => {
@@ -103,7 +114,7 @@ export const AlbaranDetail = () => {
                 xs={12}
                 className="d-flex justify-content-between flex-wrap gap-2 flex-row-reverse"
               >
-                <div>
+                <div className="d-flex gap-2">
                   {!isEditing ? (
                     <>
                       <EditButton onClick={() => setIsEditing(true)} />
@@ -127,7 +138,7 @@ export const AlbaranDetail = () => {
           <Container className="bg-white rounded p-5">
             <Container className="mb-5">
               <Row className="mb-4">
-                <Col xs={8} md={6}>
+                <Col xs={12} md={6}>
                   <Table responsive>
                     <thead className="table-dark">
                       <tr>
@@ -160,14 +171,21 @@ export const AlbaranDetail = () => {
               </Row>
               <Row>
                 <Col xs={12}>
-                  {
+                  {isMobile ? (
+                    <AlbaranDetailTableMobile
+                      lineas={lineas}
+                      isEditing={isEditing}
+                      onUpdateQuantity={updateQuantity}
+                      onDeleteLinea={handleDeleteLinea}
+                    />
+                  ) : (
                     <AlbaranDetailTable
                       lineas={lineas}
                       isEditing={isEditing}
                       onUpdateQuantity={updateQuantity}
                       onDeleteLinea={handleDeleteLinea}
                     />
-                  }
+                  )}
                 </Col>
               </Row>
             </Container>

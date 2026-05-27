@@ -38,7 +38,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
     price?: string;
   }>({});
 
-  const validate = async () => {
+  const validateCreate = async () => {
     const newErrors: typeof errors = {};
 
     // comprobar que name existe
@@ -74,6 +74,40 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
       if (existingProduct) {
         newErrors.barcode = "Este producto ya existe";
       }
+    }
+
+    setErrors(newErrors);
+
+    // Si no hay errores → válido
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const validateEdit = async () => {
+    const newErrors: typeof errors = {};
+
+    // comprobar que name existe
+    if (!product.name || product.name.trim() === "") {
+      newErrors.name = "El nombre es obligatorio";
+    }
+
+    // price required + número + > 0
+    if (
+      product.price === undefined ||
+      product.price === null ||
+      product.price === ""
+    ) {
+      newErrors.price = "El precio es obligatorio";
+    } else if (isNaN(Number(product.price))) {
+      newErrors.price = "El precio debe ser un número";
+    } else if (Number(product.price) <= 0) {
+      newErrors.price = "El precio debe ser mayor que 0";
+    }
+
+    // barcode required + 13 dígitos
+    if (!product.barcode || product.barcode.trim() === "") {
+      newErrors.barcode = "El código de barras es obligatorio";
+    } else if (!/^\d{13}$/.test(product.barcode)) {
+      newErrors.barcode = "El código de barras debe tener 13 dígitos";
     }
 
     setErrors(newErrors);
@@ -166,13 +200,8 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
     try {
       if (!product) return;
 
-      const isValid = validate();
+      const isValid = await validateCreate(); // he añadido el await
       if (!isValid) return;
-
-      /* if (product.price < 0) {
-        alert("El precio no puede ser menor que 0");
-        return;
-      } */
 
       const formData = buildFormData();
 
@@ -199,13 +228,8 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
   const handleUpdateProduct = async () => {
     if (!product) return;
 
-    const isValid = validate();
+    const isValid = await validateEdit();
     if (!isValid) return;
-
-    /* if (product.price < 0) {
-      alert("El precio no puede ser menor que 0");
-      return;
-    } */
 
     const formData = buildFormData();
     const productApi = new Product();

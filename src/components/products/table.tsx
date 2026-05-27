@@ -12,11 +12,13 @@ export const ProductTable = ({ products }: { products: ProductType[] }) => {
       <thead className="table-dark">
         <tr>
           <th
+            colSpan={2}
             style={{
               borderTopLeftRadius: "0.625rem",
             }}
-          ></th>
-          <th>Nombre</th>
+          >
+            Producto
+          </th>
           <th>Barcode</th>
           <th>Descripción</th>
           <th

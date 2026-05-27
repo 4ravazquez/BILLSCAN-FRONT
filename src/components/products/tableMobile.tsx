@@ -14,11 +14,13 @@ export const ProductTableMobile = ({
       <thead className="table-dark">
         <tr>
           <th
+            colSpan={2}
             style={{
               borderTopLeftRadius: "0.625rem",
             }}
-          ></th>
-          <th>Nombre</th>
+          >
+            Producto
+          </th>
           <th
             style={{
               borderTopRightRadius: "0.625rem",

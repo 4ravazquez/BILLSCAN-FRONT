@@ -67,15 +67,16 @@ export const Home = () => {
     <Container className="p-5">
       <Row>
         <Col md={12} lg={6}>
-          <h1>Gestiona tus Albaranes sin esfuerzo</h1>
+          <h1> 𝄃𝄃𝄂𝄂𝄀 BILLSCAN</h1>
+          <h2>Gestiona tus Albaranes sin esfuerzo</h2>
           <p>
             Escanea códigos de barras, añade productos y crea facturas en
             cuestión de segundos. Gestiona todas tus transacciones en un solo
             lugar.
           </p>
-          <div>
-            <img src="" />
-          </div>
+          {/* <div>
+            <img src="/personaScan.jpg" />
+          </div> */}
         </Col>
         <Col md={12} lg={6} className="p-5">
           <Card className="p-5 h-100 w-100">

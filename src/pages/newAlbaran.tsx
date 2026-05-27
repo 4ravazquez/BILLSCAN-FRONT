@@ -288,7 +288,6 @@ export const NewAlbaran: React.FC = () => {
                       <tr key={linea.id}>
                         <td>{linea.producto.barcode}</td>
                         <td>{linea.producto.name}</td>
-                        {/* <td>{linea.quantity}</td> */}
                         <td>
                           <div className="d-flex align-items-center gap-2">
                             <Button
@@ -346,16 +345,13 @@ export const NewAlbaran: React.FC = () => {
                         style={{
                           borderTopRightRadius: "0.625rem",
                         }}
-                      >
-                        Acciones
-                      </th>
+                      ></th>
                     </tr>
                   </thead>
                   <tbody className="align-middle">
                     {lineas.map((linea) => (
                       <tr key={linea.id}>
                         <td>{linea.producto.barcode}</td>
-                        {/* <td>{linea.quantity}</td> */}
                         <td>
                           <div className="d-flex align-items-center gap-2">
                             <Button

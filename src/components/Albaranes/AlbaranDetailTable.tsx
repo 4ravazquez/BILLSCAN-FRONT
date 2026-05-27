@@ -30,14 +30,18 @@ export const AlbaranDetailTable = ({
           <th>Producto</th>
           <th>Ud.</th>
           <th>Precio</th>
-          <th
-            style={{
-              borderTopRightRadius: "0.625rem",
-            }}
-          >
+          <th style={!isEditing ? { borderTopRightRadius: "0.625rem" } : {}}>
             Importe
           </th>
-          {isEditing && <th>Acciones</th>}
+          {isEditing && (
+            <th
+              style={{
+                borderTopRightRadius: "0.625rem",
+              }}
+            >
+              Acciones
+            </th>
+          )}
         </tr>
       </thead>
       <tbody className="align-middle">
@@ -45,7 +49,6 @@ export const AlbaranDetailTable = ({
           <tr key={linea.id}>
             <td>{linea.producto.barcode}</td>
             <td>{linea.producto.name}</td>
-            {/* <td>{linea.quantity}</td> */}
             <td>
               {isEditing ? (
                 <div className="d-flex align-items-center gap-2">
@@ -80,13 +83,6 @@ export const AlbaranDetailTable = ({
                 <DeleteButtonAlbaranLinea
                   onClick={() => onDeleteLinea(Number(linea.id))}
                 />
-                {/* <Button
-                  size="sm"
-                  variant="outline-danger"
-                  onClick={() => onDeleteLinea(Number(linea.id))}
-                >
-                  🗑
-                </Button> */}
               </td>
             )}
           </tr>
