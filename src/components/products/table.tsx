@@ -12,7 +12,6 @@ export const ProductTable = ({ products }: { products: ProductType[] }) => {
       <thead className="table-dark">
         <tr>
           <th
-            colSpan={2}
             style={{
               borderTopLeftRadius: "0.625rem",
             }}
@@ -42,13 +41,15 @@ export const ProductTable = ({ products }: { products: ProductType[] }) => {
         {products.map((product) => (
           <tr key={product.id}>
             <td>
-              <img
-                src={product.image}
-                alt={product.name}
-                style={{ width: "50px", height: "50px", objectFit: "cover" }}
-              ></img>
+              <div className="d-flex align-items-center gap-3">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  style={{ width: "50px", height: "50px", objectFit: "cover" }}
+                ></img>
+                <span className="d-block">{product.name}</span>
+              </div>
             </td>
-            <td>{product.name}</td>
             <td>{product.barcode}</td>
             <td>{product.description}</td>
             <td>{product.price} €</td>

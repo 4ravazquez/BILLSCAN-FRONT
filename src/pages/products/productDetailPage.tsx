@@ -28,6 +28,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 }) => {
   const { id } = useParams<{ id: string }>();
   const [product, setProduct] = useState<ProductType | null>(null);
+  const [editedProduct, setEditedProduct] = useState<ProductType | null>(null); // Nuevo
   const productApi = new Product();
   const [loading, setLoading] = useState<boolean>(true);
   const navigate = useNavigate();
@@ -84,29 +85,30 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 
   const validateEdit = async () => {
     const newErrors: typeof errors = {};
+    // CHANGE EDITED PRODUCT
 
     // comprobar que name existe
-    if (!product.name || product.name.trim() === "") {
+    if (!editedProduct.name || editedProduct.name.trim() === "") {
       newErrors.name = "El nombre es obligatorio";
     }
 
     // price required + número + > 0
     if (
-      product.price === undefined ||
-      product.price === null ||
-      product.price === ""
+      editedProduct.price === undefined ||
+      editedProduct.price === null ||
+      editedProduct.price === ""
     ) {
       newErrors.price = "El precio es obligatorio";
-    } else if (isNaN(Number(product.price))) {
+    } else if (isNaN(Number(editedProduct.price))) {
       newErrors.price = "El precio debe ser un número";
-    } else if (Number(product.price) <= 0) {
+    } else if (Number(editedProduct.price) <= 0) {
       newErrors.price = "El precio debe ser mayor que 0";
     }
 
     // barcode required + 13 dígitos
-    if (!product.barcode || product.barcode.trim() === "") {
+    if (!editedProduct.barcode || editedProduct.barcode.trim() === "") {
       newErrors.barcode = "El código de barras es obligatorio";
-    } else if (!/^\d{13}$/.test(product.barcode)) {
+    } else if (!/^\d{13}$/.test(editedProduct.barcode)) {
       newErrors.barcode = "El código de barras debe tener 13 dígitos";
     }
 
@@ -152,18 +154,30 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 
     const previewUrl = URL.createObjectURL(file);
 
-    setProduct((prev) => (prev ? { ...prev, image: previewUrl } : prev));
+    /* setProduct((prev) => (prev ? { ...prev, image: previewUrl } : prev)); */
+    if (isEditing && !isCreatePage) {
+      setEditedProduct((prev) =>
+        prev ? { ...prev, image: previewUrl } : null,
+      );
+    } else {
+      setProduct((prev) => (prev ? { ...prev, image: previewUrl } : prev));
+    }
   };
 
   useEffect(() => {
     const fetchProduct = async () => {
       const product = await productApi.getProduct(String(id));
-      setProduct(product);
-      setLoading(false);
+
       if (product === null) {
         navigate("/products");
       }
+
+      setProduct(product);
+      setEditedProduct(product); // Nuevo
+
+      setLoading(false);
     };
+
     if (!isCreatePage) {
       fetchProduct();
     } else {
@@ -179,7 +193,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
     }
   }, [id]);
 
-  const buildFormData = () => {
+  /*  const buildFormData = () => {
     const formData = new FormData();
 
     if (product) {
@@ -191,6 +205,25 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
       if (imageFile) {
         formData.append("image", imageFile);
       }
+    }
+
+    return formData;
+  }; */
+
+  const buildFormData = () => {
+    const formData = new FormData();
+
+    const data = isEditing && !isCreatePage ? editedProduct : product;
+
+    if (data) {
+      formData.append("name", data.name);
+      formData.append("price", String(data.price));
+      formData.append("description", data.description);
+      formData.append("barcode", data.barcode);
+    }
+
+    if (imageFile) {
+      formData.append("image", imageFile);
     }
 
     return formData;
@@ -236,6 +269,9 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 
     await productApi.updateProduct(String(id), formData);
 
+    setProduct(editedProduct); // CHANGED
+    setIsEditing(false); // CHANGED
+
     await Swal.fire({
       title: "Éxito!",
       icon: "success",
@@ -244,6 +280,22 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 
     navigate("/products");
   };
+
+  //New
+  const handleCancel = () => {
+    if (isCreatePage) {
+      setIsEditing(false);
+      navigate("/products");
+      return;
+    }
+
+    setEditedProduct(product);
+    setImageFile(null);
+    setErrors({});
+    setIsEditing(false);
+  };
+
+  const activeProduct = isEditing && !isCreatePage ? editedProduct : product; //new
 
   return (
     <>
@@ -271,12 +323,26 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                 <Form.Group>
                   <Form.Control
                     type="text"
-                    value={product.name}
+                    /* value={product.name} */
+                    value={activeProduct?.name || ""}
                     placeholder="Nombre del producto"
                     isInvalid={!!errors.name}
-                    onChange={(e) =>
+                    /* onChange={(e) =>
                       setProduct({ ...product, name: e.target.value })
-                    }
+                    } */
+                    onChange={(e) => {
+                      const value = e.target.value;
+
+                      if (isEditing && !isCreatePage) {
+                        setEditedProduct((prev) =>
+                          prev ? { ...prev, name: value } : null,
+                        );
+                      } else {
+                        setProduct((prev) =>
+                          prev ? { ...prev, name: value } : prev,
+                        );
+                      }
+                    }}
                   />
                   <Form.Control.Feedback type="invalid">
                     {errors.name}
@@ -309,7 +375,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                   ) : (
                     <CrearProductoButton onClick={handleCrearProducto} />
                   )}
-                  <CancelButton onClick={() => setIsEditing(false)} />
+                  <CancelButton onClick={handleCancel} /> // Change
                 </div>
               )}
             </Col>
@@ -382,10 +448,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                           if (isCreatePage) setIsScannerOpen(true);
                         }}
                       />
-                      <span className="value">
-                        {/* {product?.barcode ?? "0000000000000"} */}
-                        {product.barcode}
-                      </span>
+                      <span className="value">{product.barcode}</span>
                     </div>
                     {errors.barcode && (
                       <div
@@ -407,14 +470,28 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                       <Form.Group>
                         <Form.Control
                           type="number"
-                          value={product.price}
+                          /* value={product.price} */
+                          value={activeProduct?.price || ""}
                           isInvalid={!!errors.price}
-                          onChange={(e) =>
+                          /* onChange={(e) =>
                             setProduct({
                               ...product,
                               price: Number(e.target.value),
                             })
-                          }
+                          } */
+                          onChange={(e) => {
+                            const value = Number(e.target.value);
+
+                            if (isEditing && !isCreatePage) {
+                              setEditedProduct((prev) =>
+                                prev ? { ...prev, price: value } : null,
+                              );
+                            } else {
+                              setProduct((prev) =>
+                                prev ? { ...prev, price: value } : prev,
+                              );
+                            }
+                          }}
                         />
                         <Form.Control.Feedback type="invalid">
                           {errors.price}
@@ -436,10 +513,24 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                       as="textarea"
                       rows={4}
                       placeholder="Descripción del producto"
-                      value={product.description}
-                      onChange={(e) =>
+                      /* value={product.description} */
+                      value={activeProduct?.description || ""}
+                      /* onChange={(e) =>
                         setProduct({ ...product, description: e.target.value })
-                      }
+                      } */
+                      onChange={(e) => {
+                        const value = e.target.value;
+
+                        if (isEditing && !isCreatePage) {
+                          setEditedProduct((prev) =>
+                            prev ? { ...prev, description: value } : null,
+                          );
+                        } else {
+                          setProduct((prev) =>
+                            prev ? { ...prev, description: value } : prev,
+                          );
+                        }
+                      }}
                     />
                   ) : (
                     <p>{product.description}</p>
