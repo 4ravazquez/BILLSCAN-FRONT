@@ -20,7 +20,6 @@ export const DeleteButtonProduct = ({
   refresh,
 }: Props) => {
   const handleClick = async (e: any) => {
-    // Ejecuta el onClick del padre (cambia isEditing)
     if (onClick) {
       await onClick(e);
     }

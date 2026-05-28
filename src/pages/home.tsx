@@ -42,7 +42,6 @@ export const Home = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // VALIDAR FORMULARIO
     const isValid = validate();
     if (!isValid) return;
 

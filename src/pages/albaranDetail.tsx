@@ -19,7 +19,7 @@ export const AlbaranDetail = () => {
 
   const [albaran, setAlbaran] = useState<AlbaranesType | null>(null);
   const [lineas, setLineas] = useState<LineaAlbaranType[]>([]);
-  const [editedLineas, setEditedLineas] = useState<LineaAlbaranType[]>([]); // New
+  const [editedLineas, setEditedLineas] = useState<LineaAlbaranType[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -61,30 +61,12 @@ export const AlbaranDetail = () => {
 
       if (data) {
         setLineas(data.lineas);
-        setEditedLineas(data.lineas); // copia editable
+        setEditedLineas(data.lineas);
       }
     };
 
     fetchLineas();
   }, [id]);
-
-  /* const updateQuantity = async (
-    linea: LineaAlbaranType,
-    newQuantity: number,
-  ) => {
-    try {
-      if (newQuantity < 1) return;
-
-      const updated = await albaranLineaApi.update(Number(linea.id), {
-        producto_id: Number(linea.producto.id),
-        quantity: newQuantity,
-      });
-
-      setLineas((prev) => prev.map((l) => (l.id === updated.id ? updated : l)));
-    } catch {
-      alert("Error actualizando línea");
-    }
-  }; */
 
   const updateQuantity = (linea: LineaAlbaranType, newQuantity: number) => {
     if (newQuantity < 1) return;
@@ -102,22 +84,12 @@ export const AlbaranDetail = () => {
     );
   };
 
-  /* const handleDeleteLinea = async (id: number) => {
-    try {
-      await albaranLineaApi.delete(id);
-
-      setLineas((prev) => prev.filter((l) => Number(l.id) !== id)); 
-    } catch {
-      alert("Error eliminando línea");
-    }
-  }; */
-
   const handleDeleteLinea = (id: number) => {
     setEditedLineas((prev) => prev.filter((l) => Number(l.id) !== id));
   };
 
   const handleCancel = () => {
-    setEditedLineas(lineas); // vuelve al original
+    setEditedLineas(lineas);
     setIsEditing(false);
   };
 
@@ -133,7 +105,6 @@ export const AlbaranDetail = () => {
         ),
       );
 
-      // detectar eliminadas
       const deleted = lineas.filter(
         (l) => !editedLineas.some((e) => e.id === l.id),
       );
