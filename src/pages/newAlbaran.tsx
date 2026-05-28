@@ -453,11 +453,14 @@ export const NewAlbaran: React.FC = () => {
         onHide={() => setIsCameraOpen(false)}
         backdrop="static"
       >
-        <Modal.Header className="p-2 d-flex justify-content-end btn-close">
+        <Modal.Header className="p-1">
           <Button
             className="p-0 borderless"
             onClick={() => setIsCameraOpen(false)}
-          ></Button>
+          >
+            {" "}
+            Cancelar
+          </Button>
         </Modal.Header>
         <Modal.Body className="p-0 m-0">
           {isCameraOpen && <BarScan onScan={handleScan} />}
