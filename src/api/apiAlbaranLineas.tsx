@@ -22,7 +22,6 @@ export class AlbaranLinea {
     return await res.json();
   }
 
-  // Nuevo método
   async update(
     id: number,
     data: {

@@ -5,7 +5,7 @@ export const NavbarDesktop = () => {
   return (
     <Navbar className="bg-body-tertiary">
       <Container>
-        <Navbar.Brand href="/dashboard">
+        <Navbar.Brand href="/albaranes">
           <img
             src="/codigo-de-barras.png"
             alt="Logo de BillScan"

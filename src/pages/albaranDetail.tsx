@@ -102,20 +102,23 @@ export const AlbaranDetail = () => {
     );
   };
 
-  const handleDeleteLinea = async (id: number) => {
+  /* const handleDeleteLinea = async (id: number) => {
     try {
       await albaranLineaApi.delete(id);
 
-      setLineas((prev) => prev.filter((l) => Number(l.id) !== id));
+      setLineas((prev) => prev.filter((l) => Number(l.id) !== id)); 
     } catch {
       alert("Error eliminando línea");
     }
+  }; */
+
+  const handleDeleteLinea = (id: number) => {
+    setEditedLineas((prev) => prev.filter((l) => Number(l.id) !== id));
   };
 
   const handleCancel = () => {
     setEditedLineas(lineas); // vuelve al original
     setIsEditing(false);
-    navigateAlbaranes();
   };
 
   const handleSave = async () => {
@@ -129,6 +132,21 @@ export const AlbaranDetail = () => {
           }),
         ),
       );
+
+      // detectar eliminadas
+      const deleted = lineas.filter(
+        (l) => !editedLineas.some((e) => e.id === l.id),
+      );
+
+      await Promise.all(
+        deleted.map((l) => albaranLineaApi.delete(Number(l.id))),
+      );
+
+      if (editedLineas.length === 0) {
+        await albaranApi.deleteAlbaran(String(id));
+        navigate("/albaranes");
+        return;
+      }
 
       setLineas(editedLineas);
       setIsEditing(false);

@@ -60,7 +60,7 @@ export const Home = () => {
     if (request.ok === false) return;
     const data = await request.json();
     localStorage.setItem("token", data.token);
-    navigate("/dashboard");
+    navigate("/albaranes");
   };
 
   return (

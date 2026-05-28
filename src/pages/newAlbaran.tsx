@@ -63,7 +63,6 @@ export const NewAlbaran: React.FC = () => {
     return nuevo.id;
   };
 
-  // ===== SCAN =====
   const handleScan = async (barcode: string) => {
     try {
       const producto = await productApi.getProductByBarcode(barcode);
@@ -98,7 +97,6 @@ export const NewAlbaran: React.FC = () => {
     }
   };
 
-  // ===== CREAR PRODUCTO =====
   const crearProducto = async () => {
     try {
       const formData = new FormData();
@@ -118,7 +116,6 @@ export const NewAlbaran: React.FC = () => {
     }
   };
 
-  // ===== ACTUALIZAR LÍNEA =====
   const updateQuantity = async (
     linea: LineaAlbaranType,
     newQuantity: number,
@@ -137,7 +134,6 @@ export const NewAlbaran: React.FC = () => {
     }
   };
 
-  // ===== ELIMINAR LÍNEA =====
   const handleDeleteLinea = async (id: number) => {
     const swalWithBootstrapButtons = Swal.mixin({
       customClass: {
@@ -184,13 +180,28 @@ export const NewAlbaran: React.FC = () => {
     }
   };
 
-  // ===== GUARDAR =====
-  const handleGuardarAlbaran = () => {
+  const handleGuardarAlbaran = async () => {
     if (!albaranId) return;
+
+    if (lineas.length === 0) {
+      await Swal.fire({
+        title: "Albarán vacío",
+        text: "Debe haber al menos una línea antes de guardar el albarán.",
+        icon: "warning",
+      });
+      return;
+    }
+
+    await Swal.fire({
+      title: "Éxito!",
+      icon: "success",
+      text: "Tus cambios han sido guardados",
+      showCloseButton: true,
+    });
+
     navigate(`/albaranes/${albaranId}`);
   };
 
-  // modales
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
   const [showNoExiste, setShowNoExiste] = useState(false);

@@ -233,7 +233,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
     try {
       if (!product) return;
 
-      const isValid = await validateCreate(); // he añadido el await
+      const isValid = await validateCreate();
       if (!isValid) return;
 
       const formData = buildFormData();

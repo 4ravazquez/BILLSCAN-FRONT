@@ -32,7 +32,7 @@ export const ProductsPage = () => {
 
   const renderPaginationItems = () => {
     const items = [];
-    const maxVisible = 1; // páginas alrededor de la actual
+    const maxVisible = 1;
 
     const startPage = Math.max(2, currentPage - maxVisible);
     const endPage = Math.min(totalPages - 1, currentPage + maxVisible);

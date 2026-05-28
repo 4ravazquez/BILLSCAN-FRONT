@@ -19,7 +19,7 @@ export const DeleteButtonProduct = ({
   refresh,
 }: Props) => {
   const handleClick = async (e: any) => {
-    // 1. Ejecuta el onClick del padre (cambia isEditing)
+    // Ejecuta el onClick del padre (cambia isEditing)
     if (onClick) {
       await onClick(e);
     }
@@ -40,7 +40,7 @@ export const DeleteButtonProduct = ({
       cancelButtonText: "Cancelar",
       reverseButtons: true,
     });
-    /*  .then((result) => { */
+
     if (result.isConfirmed) {
       const productApi = new Product();
       await productApi.deleteProduct(id);
@@ -56,7 +56,6 @@ export const DeleteButtonProduct = ({
         text: "Tus archivos están seguros :)",
         icon: "error",
       });
-    /*      }); */
   };
   return (
     <Button
