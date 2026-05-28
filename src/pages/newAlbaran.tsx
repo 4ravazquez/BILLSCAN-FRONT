@@ -26,7 +26,6 @@ export const NewAlbaran: React.FC = () => {
   const albaranApi = new Albaran();
   const albaranLineaApi = new AlbaranLinea();
 
-  // ===== STATE =====
   const navigate = useNavigate();
 
   const [billNumber, setBillNumber] = useState("");
@@ -40,8 +39,6 @@ export const NewAlbaran: React.FC = () => {
   const [nuevoNombre, setNuevoNombre] = useState("");
   const [newPrice, setNewPrice] = useState("");
 
-  // ===== RESPONSIVE =====
-
   useEffect(() => {
     const checkSize = () => setIsMobile(window.innerWidth < 768);
     checkSize();
@@ -51,7 +48,6 @@ export const NewAlbaran: React.FC = () => {
     return () => window.removeEventListener("resize", checkSize);
   }, []);
 
-  // ===== CREAR ALBARÁN SOLO SI NO EXISTE =====
   const ensureAlbaran = async () => {
     if (albaranId) return albaranId;
 
@@ -457,13 +453,11 @@ export const NewAlbaran: React.FC = () => {
         onHide={() => setIsCameraOpen(false)}
         backdrop="static"
       >
-        <Modal.Header className="p-1">
+        <Modal.Header className="p-2 d-flex justify-content-end btn-close">
           <Button
             className="p-0 borderless"
             onClick={() => setIsCameraOpen(false)}
-          >
-            Cancelar
-          </Button>
+          ></Button>
         </Modal.Header>
         <Modal.Body className="p-0 m-0">
           {isCameraOpen && <BarScan onScan={handleScan} />}

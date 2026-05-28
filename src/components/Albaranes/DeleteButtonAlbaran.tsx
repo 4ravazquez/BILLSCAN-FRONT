@@ -2,6 +2,7 @@ import Swal from "sweetalert2";
 import { Button, type ButtonProps } from "react-bootstrap";
 import { MdDeleteOutline } from "react-icons/md";
 import { Albaran } from "../../api/apiAlbaranes";
+import "../products/DeleteButton.css";
 
 type Props = ButtonProps & {
   id: string;

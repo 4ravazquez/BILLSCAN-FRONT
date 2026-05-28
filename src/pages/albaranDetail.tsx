@@ -187,8 +187,8 @@ export const AlbaranDetail = () => {
                     </>
                   ) : (
                     <>
-                      <SaveButton onClick={handleSave} /> //funcion
-                      <CancelButton onClick={handleCancel} /> //funcion
+                      <SaveButton onClick={handleSave} />
+                      <CancelButton onClick={handleCancel} />
                     </>
                   )}
                 </div>

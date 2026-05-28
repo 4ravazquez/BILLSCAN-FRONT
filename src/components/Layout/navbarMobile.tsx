@@ -9,23 +9,21 @@ export const NavbarMobile = () => {
   return (
     <Navbar className="bg-body-tertiary">
       <Container>
-        <Nav className="d-flex justify-space-between">
+        <Nav className="w-100 d-flex justify-content-around align-items-center">
           <Nav.Link as={Link} to="/albaranes">
-            <BiReceipt />
+            <BiReceipt size={16} />
           </Nav.Link>
           <Nav.Link as={Link} to="/products">
-            <PiTrolleySuitcase />
+            <PiTrolleySuitcase size={16} />
           </Nav.Link>
           <Nav.Link as={Link} to="/albaranes/create">
-            <PiBarcodeBold />
+            <PiBarcodeBold size={16} />
           </Nav.Link>
           <Nav.Link as={Link} to="/">
-            <HiOutlineLogout />
+            <HiOutlineLogout size={16} />
           </Nav.Link>
         </Nav>
       </Container>
     </Navbar>
   );
 };
-
-// Añadir navlink para dashboard
