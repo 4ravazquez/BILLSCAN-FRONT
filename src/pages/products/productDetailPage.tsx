@@ -28,7 +28,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 }) => {
   const { id } = useParams<{ id: string }>();
   const [product, setProduct] = useState<ProductType | null>(null);
-  const [editedProduct, setEditedProduct] = useState<ProductType | null>(null); // Nuevo
+  const [editedProduct, setEditedProduct] = useState<ProductType | null>(null);
   const productApi = new Product();
   const [loading, setLoading] = useState<boolean>(true);
   const navigate = useNavigate();
@@ -85,7 +85,6 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 
   const validateEdit = async () => {
     const newErrors: typeof errors = {};
-    // CHANGE EDITED PRODUCT
 
     // comprobar que name existe
     if (!editedProduct.name || editedProduct.name.trim() === "") {
@@ -154,7 +153,6 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 
     const previewUrl = URL.createObjectURL(file);
 
-    /* setProduct((prev) => (prev ? { ...prev, image: previewUrl } : prev)); */
     if (isEditing && !isCreatePage) {
       setEditedProduct((prev) =>
         prev ? { ...prev, image: previewUrl } : null,
@@ -173,7 +171,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
       }
 
       setProduct(product);
-      setEditedProduct(product); // Nuevo
+      setEditedProduct(product);
 
       setLoading(false);
     };
@@ -192,23 +190,6 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
       setIsEditing(true);
     }
   }, [id]);
-
-  /*  const buildFormData = () => {
-    const formData = new FormData();
-
-    if (product) {
-      formData.append("name", product.name);
-      formData.append("price", String(product.price));
-      formData.append("description", product.description);
-      formData.append("barcode", product.barcode);
-
-      if (imageFile) {
-        formData.append("image", imageFile);
-      }
-    }
-
-    return formData;
-  }; */
 
   const buildFormData = () => {
     const formData = new FormData();
@@ -269,8 +250,8 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
 
     await productApi.updateProduct(String(id), formData);
 
-    setProduct(editedProduct); // CHANGED
-    setIsEditing(false); // CHANGED
+    setProduct(editedProduct);
+    setIsEditing(false);
 
     await Swal.fire({
       title: "Éxito!",
@@ -281,7 +262,6 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
     navigate("/products");
   };
 
-  //New
   const handleCancel = () => {
     if (isCreatePage) {
       setIsEditing(false);
@@ -323,13 +303,9 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                 <Form.Group>
                   <Form.Control
                     type="text"
-                    /* value={product.name} */
                     value={activeProduct?.name || ""}
                     placeholder="Nombre del producto"
                     isInvalid={!!errors.name}
-                    /* onChange={(e) =>
-                      setProduct({ ...product, name: e.target.value })
-                    } */
                     onChange={(e) => {
                       const value = e.target.value;
 
@@ -375,7 +351,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                   ) : (
                     <CrearProductoButton onClick={handleCrearProducto} />
                   )}
-                  <CancelButton onClick={handleCancel} /> // Change
+                  <CancelButton onClick={handleCancel} />
                 </div>
               )}
             </Col>
@@ -470,15 +446,8 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                       <Form.Group>
                         <Form.Control
                           type="number"
-                          /* value={product.price} */
                           value={activeProduct?.price || ""}
                           isInvalid={!!errors.price}
-                          /* onChange={(e) =>
-                            setProduct({
-                              ...product,
-                              price: Number(e.target.value),
-                            })
-                          } */
                           onChange={(e) => {
                             const value = Number(e.target.value);
 
@@ -513,11 +482,7 @@ export const ProductDetail: React.FC<{ isCreatePage: boolean }> = ({
                       as="textarea"
                       rows={4}
                       placeholder="Descripción del producto"
-                      /* value={product.description} */
                       value={activeProduct?.description || ""}
-                      /* onChange={(e) =>
-                        setProduct({ ...product, description: e.target.value })
-                      } */
                       onChange={(e) => {
                         const value = e.target.value;
 

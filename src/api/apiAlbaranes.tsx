@@ -51,12 +51,7 @@ export class Albaran {
     return await fetchLineas.json();
   }
 
-  async createAlbaran(data: {
-    bill_number?: string;
-    /* date: string;
-    empresa_id: number;
-    user_id: number; */
-  }) {
+  async createAlbaran(data: { bill_number?: string }) {
     const token = localStorage.getItem("token");
 
     const response = await fetch("http://localhost:8000/api/albaranes", {
@@ -79,9 +74,6 @@ export class Albaran {
     id: string,
     data: {
       bill_number: string;
-      /* date: string; */
-      /*  empresa_id: number;
-      user_id: number; */
     },
   ) {
     const token = localStorage.getItem("token");

@@ -1,13 +1,3 @@
 .swal2-actions {
   gap: 0.625rem;
 }
-
-.swal2-confirm {
-  background-color: #dc3545;
-  border-color: #dc3545;
-}
-
-.swal2-cancel {
-  background-color: gray;
-  border-color: gray;
-}

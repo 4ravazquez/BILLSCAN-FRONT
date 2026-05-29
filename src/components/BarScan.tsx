@@ -9,9 +9,6 @@ export const BarScan = ({ onScan }) => {
           if (result) {
             onScan(result.text);
           }
-          /*if (result && result.format === "EAN_13") {
-            onScan(result.text);
-          }*/
         }}
       />
     </>
